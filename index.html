@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGEF - Exposición TFI | Fundación FEDEH - UTN FRT</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome para iconos limpios -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            fedehRed: '#D90429',
+            fedehDarkRed: '#B8001F',
+            fedehDeepRed: '#99001A',
+            fedehBlack: '#0D0D0D',
+            fedehCharcoal: '#1A1A1A',
+            fedehOffWhite: '#F8F9FA',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0D0D0D;
+      overflow-x: hidden;
+    }
+
+    /* Estilo de barra de desplazamiento */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F9FA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D90429;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8001F;
+    }
+
+    /* Animaciones suaves */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Patrón sutil de fondo para hero */
+    .hero-grid {
+      background-image: radial-gradient(rgba(217, 4, 41, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0D0D0D] antialiased selection:bg-[#D90429] selection:text-white">
+
+  <!-- ==================== NAVBAR FIJO CON MENÚ DESPLEGABLE ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0D0D0D] text-white border-b-2 border-[#D90429] shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- Logo e Identidad -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-[#D90429] flex items-center justify-center text-white font-black text-lg shadow-lg group-hover:bg-[#B8001F] transition-colors">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black tracking-tight text-lg md:text-xl text-white">SIGEF</span>
+              <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-[#D90429] text-white">TFI 2026</span>
+            </div>
+            <p class="text-[11px] text-gray-300 hidden sm:block">Fundación FEDEH · UTN Facultad Regional Tucumán</p>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop + Menú Desplegable -->
+        <nav class="hidden lg:flex items-center gap-2">
+          <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-semibold text-gray-200 hover:text-white hover:bg-[#1A1A1A] transition">Portada</a>
+          <a href="#organizacion" class="px-3 py-2 rounded-lg text-sm font-semibold text-gray-200 hover:text-white hover:bg-[#1A1A1A] transition">Organización</a>
+          <a href="#casos-uso" class="px-3 py-2 rounded-lg text-sm font-semibold text-gray-200 hover:text-white hover:bg-[#1A1A1A] transition">Casos de Uso</a>
+          <a href="#contacto-ubicacion" class="px-3 py-2 rounded-lg text-sm font-semibold text-gray-200 hover:text-white hover:bg-[#1A1A1A] transition">Contacto y Sede</a>
+          <a href="#prototipos" class="px-3 py-2 rounded-lg text-sm font-semibold bg-[#D90429] text-white hover:bg-[#B8001F] transition shadow">
+            <i class="fa-solid fa-desktop mr-1.5"></i>Prototipos en Vivo
+          </a>
+
+          <!-- Menú Desplegable Principal de Exposición -->
+          <div class="relative" id="nav-dropdown-wrapper">
+            <button id="nav-dropdown-btn" type="button" onclick="toggleNavDropdown()"
+              class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold bg-[#1A1A1A] text-white border border-gray-700 hover:border-[#D90429] transition">
+              <span>Índice de Exposición</span>
+              <i id="nav-dropdown-chevron" class="fa-solid fa-chevron-down text-xs text-[#D90429] transition-transform duration-200"></i>
+            </button>
+
+            <!-- Dropdown Panel -->
+            <div id="nav-dropdown-menu" class="hidden absolute right-0 mt-2 w-80 bg-white text-[#0D0D0D] rounded-2xl shadow-2xl border-2 border-[#0D0D0D] overflow-hidden z-50 fade-in">
+              <div class="bg-[#0D0D0D] text-white px-4 py-3 border-b border-[#D90429]">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#D90429]">Secciones del TFI · Comisión 2K5</p>
+                <p class="text-xs text-gray-300">Seleccione un módulo para presentar</p>
+              </div>
+              <div class="py-2 divide-y divide-gray-100 max-h-[75vh] overflow-y-auto">
+                <a href="#inicio" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#0D0D0D] text-white text-xs font-bold flex items-center justify-center mt-0.5 group-hover:bg-[#D90429]">1</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Inicio / Portada Institucional</p>
+                    <p class="text-xs text-gray-500">Equipo, docentes y presentación SIGEF</p>
+                  </div>
+                </a>
+                <a href="#organizacion" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#0D0D0D] text-white text-xs font-bold flex items-center justify-center mt-0.5 group-hover:bg-[#D90429]">2</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">La Organización (FEDEH)</p>
+                    <p class="text-xs text-gray-500">Historia, Misión, Visión, Alcance y Organigrama</p>
+                  </div>
+                </a>
+                <a href="#procesos" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#0D0D0D] text-white text-xs font-bold flex items-center justify-center mt-0.5 group-hover:bg-[#D90429]">3</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Procesos de Negocio y Reglas</p>
+                    <p class="text-xs text-gray-500">Socios, Solicitudes y Reglas RN01–RN18</p>
+                  </div>
+                </a>
+                <a href="#casos-uso" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#D90429] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Diagrama y Casos de Uso</p>
+                    <p class="text-xs text-gray-500">Diagrama UML + Selector de CU 01 a CU 06</p>
+                  </div>
+                </a>
+                <a href="#prototipos" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#D90429] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Prototipos Interactivos</p>
+                    <p class="text-xs text-gray-500">Simulación en vivo de pantallas SIGEF</p>
+                  </div>
+                </a>
+                <a href="#modelado" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#0D0D0D] text-white text-xs font-bold flex items-center justify-center mt-0.5 group-hover:bg-[#D90429]">6</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Dominio, Secuencia y Contratos</p>
+                    <p class="text-xs text-gray-500">Artefactos UML y Transición de Estados</p>
+                  </div>
+                </a>
+                <a href="#viabilidad" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 hover:bg-red-50 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#0D0D0D] text-white text-xs font-bold flex items-center justify-center mt-0.5 group-hover:bg-[#D90429]">7</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Viabilidad y Cierre</p>
+                    <p class="text-xs text-gray-500">Presupuesto $10.480.000 ARS y Conclusiones</p>
+                  </div>
+                </a>
+                <a href="#contacto-ubicacion" onclick="closeNavDropdown()" class="flex items-start gap-3 px-4 py-2.5 bg-red-50/70 hover:bg-red-100 transition group">
+                  <span class="w-6 h-6 rounded-lg bg-[#D90429] text-white text-xs font-bold flex items-center justify-center mt-0.5">8</span>
+                  <div>
+                    <p class="text-sm font-bold text-[#0D0D0D] group-hover:text-[#D90429]">Contacto, Redes y Ubicación</p>
+                    <p class="text-xs text-gray-600">Sede en Tucumán, WhatsApp y Redes Oficiales</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-xl bg-[#1A1A1A] border border-gray-700 text-white hover:border-[#D90429] focus:outline-none">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#1A1A1A] border-t border-gray-800 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#inicio" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#D90429]">1. Inicio / Portada</a>
+      <a href="#organizacion" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#D90429]">2. La Organización (FEDEH)</a>
+      <a href="#procesos" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#D90429]">3. Procesos de Negocio y Reglas</a>
+      <a href="#casos-uso" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#D90429]">4. Diagrama y Casos de Uso</a>
+      <a href="#prototipos" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold bg-[#D90429] text-white">5. Prototipos Interactivos en Vivo</a>
+      <a href="#modelado" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#D90429]">6. Modelo de Dominio, Secuencia y Contratos</a>
+      <a href="#viabilidad" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#D90429]">7. Viabilidad y Cierre</a>
+      <a href="#contacto-ubicacion" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-white border border-[#D90429] hover:bg-[#D90429]">8. Contacto, Redes y Ubicación</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. INICIO / PORTADA ==================== -->
+  <section id="inicio" class="pt-24 md:pt-32 pb-16 md:pb-24 bg-[#111111] text-white hero-grid relative overflow-hidden border-b-4 border-[#D32F2F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Badges Institucionales -->
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D32F2F] text-white text-xs font-extrabold uppercase tracking-wider shadow">
+          <i class="fa-solid fa-university"></i> Universidad Tecnológica Nacional · FRT
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E1E1E] border border-gray-700 text-gray-200 text-xs font-semibold">
+          Ingeniería en Sistemas de Información · Análisis de Sistemas
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#111111] text-xs font-extrabold">
+          Comisión 2K5 · Año 2026
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Columna Izquierda: Título y Acción -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-block border-l-4 border-[#D32F2F] pl-4">
+            <p class="text-sm uppercase tracking-widest text-gray-400 font-bold">Trabajo Final Integrador</p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mt-1 leading-tight">
+              SIGEF
+            </h1>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-200 leading-snug">
+            Sistema Integral de Gestión para <span class="text-[#D32F2F] underline decoration-2 underline-offset-4">Fundación FEDEH</span>
+          </h2>
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Fundación para el Estudio y Diagnóstico de Enfermedades Hemato-Oncológicas. Propuesta tecnológica orientada a centralizar la administración de socios colaboradores y optimizar la recepción, evaluación y seguimiento de solicitudes de ayuda.
+          </p>
+
+          <!-- Botones de Acceso Rápido para la Exposición -->
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#casos-uso" class="px-6 py-3.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project"></i> Ver Casos de Uso
+            </a>
+            <a href="#prototipos" class="px-6 py-3.5 rounded-xl bg-white hover:bg-gray-100 text-[#111111] font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-play text-[#D32F2F]"></i> Probar Prototipos en Vivo
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta Académica (Docentes e Integrantes) -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#1E1E1E] border-2 border-gray-800 rounded-2xl p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-700">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#D32F2F]">Cátedra Análisis de Sistemas</p>
+                <h3 class="text-lg font-extrabold text-white">Equipo del Proyecto</h3>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-[#D32F2F]/20 border border-[#D32F2F] flex items-center justify-center text-[#D32F2F]">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+
+            <!-- Docentes -->
+            <div class="mb-5 bg-[#111111] rounded-xl p-3.5 border border-gray-800">
+              <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                <i class="fa-solid fa-chalkboard-user text-[#D32F2F] mr-1.5"></i>Docentes de Cátedra
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-semibold text-white">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#D32F2F]"></span> Ing. Adriana Sueldo
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#D32F2F]"></span> Ing. Alexandra Dufour
+                </div>
+              </div>
+            </div>
+
+            <!-- Integrantes -->
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">
+                <i class="fa-solid fa-user-graduate text-[#D32F2F] mr-1.5"></i>Integrantes · Comisión 2K5
+              </p>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-center justify-between bg-[#111111] px-3.5 py-2 rounded-lg border border-gray-800">
+                  <span class="font-medium text-gray-100">Claro Pardo, Franco Jeremías</span>
+                  <span class="text-xs font-mono font-bold text-[#D32F2F]">Leg. 64156</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#111111] px-3.5 py-2 rounded-lg border border-gray-800">
+                  <span class="font-medium text-gray-100">Reynaga, Luciana Pilar</span>
+                  <span class="text-xs font-mono font-bold text-[#D32F2F]">Leg. 57856</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#111111] px-3.5 py-2 rounded-lg border border-gray-800">
+                  <span class="font-medium text-gray-100">Rojas, Valentina Constanza</span>
+                  <span class="text-xs font-mono font-bold text-[#D32F2F]">Leg. 58520</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#111111] px-3.5 py-2 rounded-lg border border-gray-800">
+                  <span class="font-medium text-gray-100">Santucho, Thanya Sophia</span>
+                  <span class="text-xs font-mono font-bold text-[#D32F2F]">Leg. 64528</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#111111] px-3.5 py-2 rounded-lg border border-gray-800">
+                  <span class="font-medium text-gray-100">Tonello, Patricia Silvina</span>
+                  <span class="text-xs font-mono font-bold text-[#D32F2F]">Leg. 57823</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#111111] px-3.5 py-2 rounded-lg border border-gray-800">
+                  <span class="font-medium text-gray-100">Valdez, Guillermina María</span>
+                  <span class="text-xs font-mono font-bold text-[#D32F2F]">Leg. 58487</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. LA ORGANIZACIÓN ==================== -->
+  <section id="organizacion" class="py-16 md:py-24 bg-[#F8F9FA] border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de Sección -->
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-[#D32F2F]">02 · Contexto Institucional</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111111] mt-1">Fundación FEDEH</h2>
+        <p class="text-gray-600 mt-3 text-base sm:text-lg">
+          Conociendo la historia, identidad, alcance del estudio y estructura organizativa de la institución relevada en Tucumán.
+        </p>
+      </div>
+
+      <!-- Tarjetas: Historia, Misión, Visión, Valores -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Historia -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-[#111111] shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-[#D32F2F] text-white flex items-center justify-center mb-4">
+              <i class="fa-solid fa-ribbon text-lg"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#111111] mb-2">Historia en honor a Federico</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Organización sin fines de lucro fundada por la familia Cruz Prats (presidida por la Dra. María Alejandra Cruz Prats) en homenaje a <strong>Federico</strong>, fallecido de leucemia, replicando el modelo de atención integral de Fundaleu en Tucumán.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-100 text-xs font-bold text-[#D32F2F]">
+            Entrevista de relevamiento: 11/05/2026
+          </div>
+        </div>
+
+        <!-- Misión -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-[#D32F2F] transition shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-[#111111] text-white flex items-center justify-center mb-4">
+            <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#111111] mb-2">Misión</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Brindar contención, orientación y acompañamiento integral (médico, nutricional, psicológico y social) a pacientes con enfermedades hemato-oncológicas y a sus familias durante diagnóstico, tratamiento y recuperación.
+          </p>
+        </div>
+
+        <!-- Visión -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-[#D32F2F] transition shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-[#111111] text-white flex items-center justify-center mb-4">
+            <i class="fa-solid fa-eye text-lg"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#111111] mb-2">Visión</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Consolidarse como un centro hemato-oncológico y oncológico de referencia para Tucumán y todo el Noroeste Argentino (NOA), evitando que los pacientes deban trasladarse a otras provincias.
+          </p>
+        </div>
+
+        <!-- Objetivos y Valores -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-[#D32F2F] transition shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-[#D32F2F] text-white flex items-center justify-center mb-4">
+            <i class="fa-solid fa-scale-balanced text-lg"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#111111] mb-2">Objetivos y Valores</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Fortalecer la asistencia, promover campañas de donación de sangre, captar socios y digitalizar su gestión interna bajo valores de <strong>solidaridad, compromiso social, transparencia, empatía y responsabilidad</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Límite y Alcance del Sistema de Estudio -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
+        <div class="bg-[#111111] text-white rounded-2xl p-6 sm:p-8 border-l-8 border-[#D32F2F]">
+          <div class="flex items-center gap-3 mb-3">
+            <i class="fa-solid fa-circle-check text-[#D32F2F] text-xl"></i>
+            <h3 class="text-xl font-extrabold">Dentro del Alcance de SIGEF</h3>
+          </div>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            Procesos administrativos y operativos internos desde que una persona se comunica con FEDEH para asociarse o pedir ayuda hasta su registro, evaluación y respuesta formal:
+          </p>
+          <ul class="space-y-2 text-sm text-gray-200">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D32F2F]"></span> Gestión, alta, consulta y actualización del padrón de socios.</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D32F2F]"></span> Administración de aportes y medios de pago de colaboradores.</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#D32F2F]"></span> Recepción, clasificación, evaluación y notificación de solicitudes de ayuda.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white text-[#111111] rounded-2xl p-6 sm:p-8 border-2 border-gray-200">
+          <div class="flex items-center gap-3 mb-3">
+            <i class="fa-solid fa-ban text-[#D32F2F] text-xl"></i>
+            <h3 class="text-xl font-extrabold">Fuera del Límite del Estudio</h3>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Con el fin de mantener un enfoque claro en la operatoria administrativa, quedan excluidas del sistema:
+          </p>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span> Historias clínicas, diagnósticos médicos y tratamientos clínicos.</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span> Gestión contable, liquidación impositiva y asesoría legal externa.</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span> Obras edilicias y decisiones estratégicas externas a la gestión diaria.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Organigrama Interactivo / Visual de 3 Niveles -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#111111] shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#D32F2F]">Estructura Lineal Funcional · Departamentalización por Funciones</span>
+            <h3 class="text-2xl font-black text-[#111111]">Organigrama Institucional FEDEH</h3>
+          </div>
+          <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-[#D32F2F] border border-[#D32F2F]/30">
+            <i class="fa-solid fa-square-check"></i> Áreas en rojo intenso integran el alcance de SIGEF
+          </span>
+        </div>
+
+        <!-- Nivel 1 -->
+        <div class="flex flex-col items-center">
+          <div class="w-full max-w-md bg-[#D32F2F] text-white rounded-2xl p-4 text-center shadow-md border-2 border-[#111111]">
+            <div class="flex items-center justify-between text-xs font-mono bg-[#991B1B] px-3 py-1 rounded-lg mb-2">
+              <span>Nivel 1 · Gerencia General</span>
+              <span class="font-black">CÓDIGO 10000</span>
+            </div>
+            <h4 class="text-lg font-black tracking-wide">COMISIÓN DIRECTIVA</h4>
+            <p class="text-xs text-red-100 mt-1">Presidenta: María Alejandra Cruz Prats · Evalúa solicitudes y dirige la institución</p>
+          </div>
+
+          <!-- Conector vertical -->
+          <div class="w-1 h-8 bg-[#111111]"></div>
+          <!-- Barra horizontal desktop -->
+          <div class="hidden md:block w-2/3 h-1 bg-[#111111]"></div>
+
+          <!-- Nivel 2 y Nivel 3 en 3 Columnas -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-4 md:mt-0">
+            
+            <!-- Rama 1: 11000 -> 11100 -->
+            <div class="flex flex-col items-center">
+              <div class="hidden md:block w-1 h-6 bg-[#111111]"></div>
+              <div class="w-full bg-[#111111] text-white rounded-2xl p-4 border-2 border-[#D32F2F] shadow">
+                <div class="flex justify-between text-xs font-mono text-[#D32F2F] font-bold mb-1">
+                  <span>Nivel 2 · Área</span>
+                  <span>11000</span>
+                </div>
+                <h5 class="font-extrabold text-base">ASISTENCIA Y ORIENTACIÓN</h5>
+              </div>
+              <div class="w-1 h-6 bg-[#D32F2F]"></div>
+              <div class="w-full bg-red-50 rounded-2xl p-4 border-2 border-[#D32F2F]">
+                <div class="flex justify-between text-xs font-mono text-[#991B1B] font-bold mb-1">
+                  <span>Nivel 3 · Depto (En Alcance)</span>
+                  <span>11100</span>
+                </div>
+                <h6 class="font-extrabold text-sm text-[#111111]">RECEPCIÓN Y EVALUACIÓN DE SOLICITUDES DE AYUDA</h6>
+                <p class="text-xs text-gray-600 mt-1.5">Registro de pedidos de pacientes/familiares y dictamen de recursos.</p>
+              </div>
+            </div>
+
+            <!-- Rama 2: 12000 -> 12100 -->
+            <div class="flex flex-col items-center">
+              <div class="hidden md:block w-1 h-6 bg-[#111111]"></div>
+              <div class="w-full bg-[#111111] text-white rounded-2xl p-4 border-2 border-[#D32F2F] shadow">
+                <div class="flex justify-between text-xs font-mono text-[#D32F2F] font-bold mb-1">
+                  <span>Nivel 2 · Área</span>
+                  <span>12000</span>
+                </div>
+                <h5 class="font-extrabold text-base">ADMINISTRACIÓN DE SOCIOS</h5>
+              </div>
+              <div class="w-1 h-6 bg-[#D32F2F]"></div>
+              <div class="w-full bg-red-50 rounded-2xl p-4 border-2 border-[#D32F2F]">
+                <div class="flex justify-between text-xs font-mono text-[#991B1B] font-bold mb-1">
+                  <span>Nivel 3 · Depto (En Alcance)</span>
+                  <span>12100</span>
+                </div>
+                <h6 class="font-extrabold text-sm text-[#111111]">GESTIÓN Y REGISTRO DE SOCIOS</h6>
+                <p class="text-xs text-gray-600 mt-1.5">Alta de colaboradores, padrón activo/inactivo y medios de pago.</p>
+              </div>
+            </div>
+
+            <!-- Rama 3: 13000 -> 13100 -->
+            <div class="flex flex-col items-center">
+              <div class="hidden md:block w-1 h-6 bg-[#111111]"></div>
+              <div class="w-full bg-[#1E1E1E] text-white rounded-2xl p-4 border border-gray-600 shadow">
+                <div class="flex justify-between text-xs font-mono text-gray-400 font-bold mb-1">
+                  <span>Nivel 2 · Área</span>
+                  <span>13000</span>
+                </div>
+                <h5 class="font-extrabold text-base">COMUNICACIÓN Y ACTIVIDADES</h5>
+              </div>
+              <div class="w-1 h-6 bg-gray-400"></div>
+              <div class="w-full bg-gray-100 rounded-2xl p-4 border border-gray-300">
+                <div class="flex justify-between text-xs font-mono text-gray-600 font-bold mb-1">
+                  <span>Nivel 3 · Depto</span>
+                  <span>13100</span>
+                </div>
+                <h6 class="font-extrabold text-sm text-[#111111]">GESTIÓN DE CAMPAÑAS Y ACTIVIDADES INSTITUCIONALES</h6>
+                <p class="text-xs text-gray-600 mt-1.5">Difusión, eventos solidarios y campañas de donación de sangre.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PROCESOS DE NEGOCIO Y REGLAS ==================== -->
+  <section id="procesos" class="py-16 md:py-24 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-[#D32F2F]">03 · Modelado del Negocio (BPD)</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111111] mt-1">Procesos de Negocio y Reglas</h2>
+        <p class="text-gray-600 mt-3 text-base sm:text-lg">
+          Los dos procesos centrales informatizados por SIGEF y las 18 Reglas de Negocio (RN01–RN18) relevadas en la Especificación Complementaria.
+        </p>
+      </div>
+
+      <!-- 2 Procesos Principales -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+        <!-- Proceso 1 -->
+        <div class="rounded-2xl border-2 border-[#111111] overflow-hidden bg-white shadow-md">
+          <div class="bg-[#111111] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#D32F2F]">
+            <div>
+              <span class="text-xs font-bold uppercase text-[#D32F2F]">Proceso 1 · Administración de Socios</span>
+              <h3 class="text-xl font-extrabold">Gestión y Registro de Socios</h3>
+            </div>
+            <i class="fa-solid fa-id-card text-2xl text-[#D32F2F]"></i>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#D32F2F] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="text-sm text-gray-700"><strong>Contacto Inicial:</strong> El interesado se comunica (WhatsApp, redes, llamada o presencial) para colaborar económicamente.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#D32F2F] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="text-sm text-gray-700"><strong>Ficha de Asociación:</strong> Se relevan datos personales (DNI, nombre, nacimiento, domicilio, teléfono, correo, ocupación), monto, frecuencia y disposición a donar sangre.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#D32F2F] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="text-sm text-gray-700"><strong>Subproceso Medio de Pago:</strong> Se define y valida efectivo, transferencia bancaria, débito o tarjeta de crédito.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#111111] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="text-sm text-gray-700"><strong>Validación e Incorporación:</strong> Verificación de integridad de datos; si son válidos, alta formal en el padrón de socios activos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proceso 2 -->
+        <div class="rounded-2xl border-2 border-[#111111] overflow-hidden bg-white shadow-md">
+          <div class="bg-[#D32F2F] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#111111]">
+            <div>
+              <span class="text-xs font-bold uppercase text-red-100">Proceso 2 · Asistencia y Orientación</span>
+              <h3 class="text-xl font-extrabold">Recepción y Evaluación de Solicitudes</h3>
+            </div>
+            <i class="fa-solid fa-hand-holding-medical text-2xl text-white"></i>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#111111] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="text-sm text-gray-700"><strong>Recepción y Registro:</strong> Paciente o familiar solicita <em>Ayuda</em> (recursos), <em>Asistencia</em> (gestión/traslados) u <em>Orientación</em>.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#111111] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="text-sm text-gray-700"><strong>Clasificación y Derivación Interna:</strong> Secretaría documenta y eleva la solicitud a la Comisión Directiva.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#111111] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="text-sm text-gray-700"><strong>Subproceso Evaluación de Recursos:</strong> La Comisión verifica disponibilidad: si hay recursos se aprueba y coordina; si no hay, se orienta/deriva a otra entidad.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#D32F2F] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="text-sm text-gray-700"><strong>Notificación Formal y Cierre:</strong> Se comunica la resolución al solicitante y se archiva el expediente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro e Índice de Reglas de Negocio RN01 - RN18 -->
+      <div class="bg-[#F8F9FA] rounded-3xl p-6 sm:p-8 border border-gray-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-xl font-black text-[#111111]">Reglas de Negocio del Dominio (RN01 – RN18)</h3>
+            <p class="text-sm text-gray-600">Filtre por proceso institucional para consultar las restricciones del sistema.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterRules('all')" id="btn-rule-all"
+              class="rule-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#111111] text-white transition">
+              Todas (18)
+            </button>
+            <button type="button" onclick="filterRules('socios')" id="btn-rule-socios"
+              class="rule-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#111111] border border-gray-300 hover:border-[#D32F2F] transition">
+              Gestión de Socios (RN01–RN06)
+            </button>
+            <button type="button" onclick="filterRules('ayuda')" id="btn-rule-ayuda"
+              class="rule-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#111111] border border-gray-300 hover:border-[#D32F2F] transition">
+              Solicitudes de Ayuda (RN07–RN18)
+            </button>
+          </div>
+        </div>
+
+        <div id="rules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Renderizado dinámicamente vía JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. DIAGRAMA DE CASOS DE USO + MENÚ DESPLEGABLE DE CASOS DE USO ==================== -->
+  <section id="casos-uso" class="py-16 md:py-24 bg-[#111111] text-white border-b-4 border-[#D32F2F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-black uppercase tracking-widest text-[#D32F2F]">04 · Especificación de Requisitos UML</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Diagrama de Casos de Uso y Especificaciones</h2>
+        <p class="text-gray-300 mt-3 text-base sm:text-lg">
+          Visualización de los actores y funcionalidades dentro de la frontera del sistema SIGEF, seguido del menú selector de casos de uso desarrollados.
+        </p>
+      </div>
+
+      <!-- 4.1 REPRESENTACIÓN VISUAL FIEL DEL DIAGRAMA DE CASOS DE USO -->
+      <div class="bg-white text-[#111111] rounded-3xl p-4 sm:p-8 border-4 border-[#D32F2F] shadow-2xl mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-200">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#D32F2F]"></span>
+            <h3 class="text-lg sm:text-xl font-black text-[#111111]">Diagrama de Casos de Uso · Sistema SIGEF</h3>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-gray-100 text-gray-700">
+            Haz clic en cualquier óvalo o usa el menú inferior para ver su desarrollo
+          </span>
+        </div>
+
+        <!-- SVG Fiel al Diagrama del TFI (Frontera roja, Actores Secretaria, Comisión Directiva, Socio, Paciente y los 6 Óvalos) -->
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 960 560" class="w-full min-w-[720px] h-auto select-none mx-auto" role="img" aria-label="Diagrama de Casos de Uso SIGEF">
+            <defs>
+              <marker id="arrowBlack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+              </marker>
+            </defs>
+
+            <!-- FRONTERA DEL SISTEMA (Rectángulo Rojo como en el TFI) -->
+            <rect x="210" y="20" width="540" height="520" rx="12" fill="#EF5350" fill-opacity="0.92" stroke="#111111" stroke-width="3" />
+            <text x="730" y="50" text-anchor="end" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="22">Frontera SIGEF</text>
+
+            <!-- ==================== ACTORES IZQUIERDA ==================== -->
+            <!-- Actor: Secretaria -->
+            <g transform="translate(85, 110)">
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="20" x2="0" y2="65" stroke="#B71C1C" stroke-width="3" />
+              <line x1="-26" y1="36" x2="26" y2="36" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="-22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <text x="0" y="122" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-weight="800" font-size="16">Secretaria</text>
+            </g>
+
+            <!-- Actor: Comisión Directiva -->
+            <g transform="translate(85, 340)">
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="20" x2="0" y2="65" stroke="#B71C1C" stroke-width="3" />
+              <line x1="-26" y1="36" x2="26" y2="36" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="-22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <text x="0" y="122" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-weight="800" font-size="16">Comisión</text>
+              <text x="0" y="141" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-weight="800" font-size="16">directiva</text>
+            </g>
+
+            <!-- ==================== ACTORES DERECHA ==================== -->
+            <!-- Actor: Socio -->
+            <g transform="translate(875, 110)">
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="20" x2="0" y2="65" stroke="#B71C1C" stroke-width="3" />
+              <line x1="-26" y1="36" x2="26" y2="36" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="-22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <text x="0" y="122" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-weight="800" font-size="16">Socio</text>
+            </g>
+
+            <!-- Actor: Paciente -->
+            <g transform="translate(875, 340)">
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="20" x2="0" y2="65" stroke="#B71C1C" stroke-width="3" />
+              <line x1="-26" y1="36" x2="26" y2="36" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="-22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <line x1="0" y1="65" x2="22" y2="98" stroke="#B71C1C" stroke-width="3" />
+              <text x="0" y="122" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-weight="800" font-size="16">Paciente</text>
+            </g>
+
+            <!-- ==================== ÓVALOS DE CASOS DE USO (6) ==================== -->
+            <!-- CU 01: Registrar nuevo socio colaborador -->
+            <g class="cursor-pointer transition-opacity hover:opacity-90" onclick="selectUseCaseFromDiagram('cu1')">
+              <ellipse cx="375" cy="95" rx="125" ry="52" fill="#991B1B" stroke="#111111" stroke-width="2.5" />
+              <text x="375" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">Registrar nuevo</text>
+              <text x="375" y="100" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">socio</text>
+              <text x="375" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">colaborador</text>
+            </g>
+
+            <!-- CU 06: Registrar respuesta y notificar al solicitante -->
+            <g class="cursor-pointer transition-opacity hover:opacity-90" onclick="selectUseCaseFromDiagram('cu6')">
+              <ellipse cx="575" cy="185" rx="135" ry="56" fill="#991B1B" stroke="#111111" stroke-width="2.5" />
+              <text x="575" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">Registrar respuesta</text>
+              <text x="575" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">y notificar al</text>
+              <text x="575" y="208" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">solicitante</text>
+            </g>
+
+            <!-- CU 03: Consultar y modificar padrón de socios -->
+            <g class="cursor-pointer transition-opacity hover:opacity-90" onclick="selectUseCaseFromDiagram('cu3')">
+              <ellipse cx="355" cy="265" rx="125" ry="52" fill="#991B1B" stroke="#111111" stroke-width="2.5" />
+              <text x="355" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">Consultar y</text>
+              <text x="355" y="270" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">modificar padrón</text>
+              <text x="355" y="288" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">de socios</text>
+            </g>
+
+            <!-- CU 02: Gestionar medio de pago del socio -->
+            <g class="cursor-pointer transition-opacity hover:opacity-90" onclick="selectUseCaseFromDiagram('cu2')">
+              <ellipse cx="585" cy="335" rx="125" ry="52" fill="#991B1B" stroke="#111111" stroke-width="2.5" />
+              <text x="585" y="322" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">Gestionar</text>
+              <text x="585" y="340" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">medio de pago</text>
+              <text x="585" y="358" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">del socio</text>
+            </g>
+
+            <!-- CU 05: Evaluar solicitud de ayuda -->
+            <g class="cursor-pointer transition-opacity hover:opacity-90" onclick="selectUseCaseFromDiagram('cu5')">
+              <ellipse cx="355" cy="400" rx="125" ry="50" fill="#991B1B" stroke="#111111" stroke-width="2.5" />
+              <text x="355" y="395" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">Evaluar solicitud</text>
+              <text x="355" y="414" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">de ayuda</text>
+            </g>
+
+            <!-- CU 04: Registrar solicitud de ayuda -->
+            <g class="cursor-pointer transition-opacity hover:opacity-90" onclick="selectUseCaseFromDiagram('cu4')">
+              <ellipse cx="545" cy="470" rx="125" ry="50" fill="#991B1B" stroke="#111111" stroke-width="2.5" />
+              <text x="545" y="465" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">Registrar</text>
+              <text x="545" y="484" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">solicitud de ayuda</text>
+            </g>
+
+            <!-- ==================== ASOCIACIONES (LÍNEAS) ==================== -->
+            <!-- Secretaria -> CU 01, CU 06, CU 03, CU 02, CU 05, CU 04 -->
+            <line x1="125" y1="145" x2="255" y2="95" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="125" y1="150" x2="440" y2="180" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="125" y1="155" x2="245" y2="240" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="125" y1="160" x2="475" y2="305" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="125" y1="165" x2="255" y2="365" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="125" y1="170" x2="435" y2="445" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+
+            <!-- Comisión directiva -> CU 05, CU 04 -->
+            <line x1="125" y1="395" x2="230" y2="400" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="125" y1="405" x2="420" y2="465" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+
+            <!-- Socio -> CU 01, CU 02, CU 04 -->
+            <line x1="835" y1="140" x2="500" y2="95" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="835" y1="150" x2="685" y2="300" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="835" y1="160" x2="655" y2="445" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+
+            <!-- Paciente -> CU 06, CU 05 -->
+            <line x1="835" y1="375" x2="695" y2="215" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+            <line x1="835" y1="390" x2="480" y2="400" stroke="#111111" stroke-width="2" marker-end="url(#arrowBlack)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4.2 MENÚ DESPLEGABLE INMEDIATAMENTE DESPUÉS DEL DIAGRAMA DE CASOS DE USO -->
+      <div id="uc-explorer-anchor" class="bg-[#1E1E1E] rounded-3xl p-6 sm:p-8 border-2 border-[#D32F2F] shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-gray-700">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#D32F2F] mb-1">
+              <i class="fa-solid fa-list-check"></i> Menú de Especificación Completa de Casos de Uso
+            </span>
+            <h3 class="text-2xl font-black text-white">Seleccione un Caso de Uso Desarrollado</h3>
+            <p class="text-sm text-gray-300 mt-1">Despliegue el menú para inspeccionar actores, pre/postcondiciones, escenario de éxito y flujos alternos.</p>
+          </div>
+
+          <!-- MENÚ DESPLEGABLE CUSTOM + SELECT ACCESIBLE -->
+          <div class="relative w-full lg:w-[440px]" id="uc-dropdown-container">
+            <label for="uc-select-native" class="sr-only">Seleccionar Caso de Uso</label>
+            <button id="uc-dropdown-trigger" type="button" onclick="toggleUcDropdown()"
+              class="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-white text-[#111111] border-2 border-[#D32F2F] font-extrabold text-left shadow-lg hover:bg-gray-50 transition">
+              <div class="flex items-center gap-3 truncate">
+                <span id="uc-selected-badge" class="px-2.5 py-1 rounded-lg bg-[#D32F2F] text-white text-xs font-black shrink-0">CU 01</span>
+                <span id="uc-selected-title" class="text-sm sm:text-base truncate">Registrar nuevo socio colaborador</span>
+              </div>
+              <i id="uc-dropdown-arrow" class="fa-solid fa-chevron-down text-[#D32F2F] transition-transform duration-200 shrink-0"></i>
+            </button>
+
+            <!-- Opciones Desplegables -->
+            <div id="uc-dropdown-list" class="hidden absolute left-0 right-0 mt-2 bg-white text-[#111111] rounded-2xl shadow-2xl border-2 border-[#111111] overflow-hidden z-40 fade-in">
+              <button type="button" onclick="renderUseCase('cu1')" class="w-full text-left px-4 py-3 hover:bg-red-50 flex items-center gap-3 border-b border-gray-100 transition">
+                <span class="px-2.5 py-1 rounded-lg bg-[#D32F2F] text-white text-xs font-black">CU 01</span>
+                <div>
+                  <p class="text-sm font-bold text-[#111111]">Registrar nuevo socio colaborador</p>
+                  <p class="text-xs text-gray-500">Actor: Secretaria · Gestión de Socios</p>
+                </div>
+              </button>
+              <button type="button" onclick="renderUseCase('cu2')" class="w-full text-left px-4 py-3 hover:bg-red-50 flex items-center gap-3 border-b border-gray-100 transition">
+                <span class="px-2.5 py-1 rounded-lg bg-[#111111] text-white text-xs font-black">CU 02</span>
+                <div>
+                  <p class="text-sm font-bold text-[#111111]">Gestionar medio de pago del socio</p>
+                  <p class="text-xs text-gray-500">Actor: Secretaria · Medios de Cobro</p>
+                </div>
+              </button>
+              <button type="button" onclick="renderUseCase('cu3')" class="w-full text-left px-4 py-3 hover:bg-red-50 flex items-center gap-3 border-b border-gray-100 transition">
+                <span class="px-2.5 py-1 rounded-lg bg-[#111111] text-white text-xs font-black">CU 03</span>
+                <div>
+                  <p class="text-sm font-bold text-[#111111]">Consultar y modificar padrón de socios</p>
+                  <p class="text-xs text-gray-500">Actor: Secretaria · Padrón Institucional</p>
+                </div>
+              </button>
+              <button type="button" onclick="renderUseCase('cu4')" class="w-full text-left px-4 py-3 hover:bg-red-50 flex items-center gap-3 border-b border-gray-100 transition">
+                <span class="px-2.5 py-1 rounded-lg bg-[#D32F2F] text-white text-xs font-black">CU 04</span>
+                <div>
+                  <p class="text-sm font-bold text-[#111111]">Registrar solicitud de ayuda</p>
+                  <p class="text-xs text-gray-500">Actor: Secretaria · Asistencia y Orientación</p>
+                </div>
+              </button>
+              <button type="button" onclick="renderUseCase('cu5')" class="w-full text-left px-4 py-3 hover:bg-red-50 flex items-center gap-3 border-b border-gray-100 transition">
+                <span class="px-2.5 py-1 rounded-lg bg-[#D32F2F] text-white text-xs font-black">CU 05</span>
+                <div>
+                  <p class="text-sm font-bold text-[#111111]">Evaluar solicitud de ayuda</p>
+                  <p class="text-xs text-gray-500">Actor: Comisión Directiva · Dictamen</p>
+                </div>
+              </button>
+              <button type="button" onclick="renderUseCase('cu6')" class="w-full text-left px-4 py-3 hover:bg-red-50 flex items-center gap-3 transition">
+                <span class="px-2.5 py-1 rounded-lg bg-[#111111] text-white text-xs font-black">CU 06</span>
+                <div>
+                  <p class="text-sm font-bold text-[#111111]">Registrar respuesta y notificar al solicitante</p>
+                  <p class="text-xs text-gray-500">Actor: Secretaria · Cierre de Solicitud</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones Rápidos (Pills) para cambiar rápidamente durante la exposición oral -->
+        <div class="flex flex-wrap gap-2 mt-5">
+          <button type="button" onclick="renderUseCase('cu1')" data-uc-pill="cu1" class="uc-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#D32F2F] text-white transition">CU 01 · Nuevo Socio</button>
+          <button type="button" onclick="renderUseCase('cu2')" data-uc-pill="cu2" class="uc-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-gray-300 hover:text-white border border-gray-700 transition">CU 02 · Medio de Pago</button>
+          <button type="button" onclick="renderUseCase('cu3')" data-uc-pill="cu3" class="uc-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-gray-300 hover:text-white border border-gray-700 transition">CU 03 · Padrón Socios</button>
+          <button type="button" onclick="renderUseCase('cu4')" data-uc-pill="cu4" class="uc-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-gray-300 hover:text-white border border-gray-700 transition">CU 04 · Registrar Ayuda</button>
+          <button type="button" onclick="renderUseCase('cu5')" data-uc-pill="cu5" class="uc-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-gray-300 hover:text-white border border-gray-700 transition">CU 05 · Evaluar Ayuda</button>
+          <button type="button" onclick="renderUseCase('cu6')" data-uc-pill="cu6" class="uc-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-gray-300 hover:text-white border border-gray-700 transition">CU 06 · Notificar Respuesta</button>
+        </div>
+
+        <!-- CONTENEDOR DE LA FICHA DESARROLLADA DEL CASO DE USO -->
+        <div id="uc-detail-panel" class="mt-6 bg-white text-[#111111] rounded-2xl p-6 sm:p-8 shadow-inner fade-in">
+          <!-- Se completa automáticamente al cargar la página con CU 01 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PROTOTIPOS INTERACTIVOS EN VIVO ==================== -->
+  <section id="prototipos" class="py-16 md:py-24 bg-[#F8F9FA] border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <span class="text-xs font-black uppercase tracking-widest text-[#D32F2F]">05 · Validación de Requisitos (Simulador en Vivo)</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#111111] mt-1">Prototipos Interactivos SIGEF</h2>
+          <p class="text-gray-600 mt-3 text-base sm:text-lg">
+            Pruebe las 4 interfaces diseñadas para la Fundación FEDEH con validaciones reales en tiempo real (verificación de DNI existente, validación de CBU/Alias, alta de solicitudes y evaluación de Comisión Directiva).
+          </p>
+        </div>
+
+        <!-- Selector de Pantalla del Prototipo -->
+        <div class="flex flex-wrap gap-2 bg-[#111111] p-2 rounded-2xl shadow-lg">
+          <button type="button" onclick="switchProtoTab('login')" id="proto-tab-login"
+            class="proto-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D32F2F] text-white transition">
+            1. Inicio Sesión
+          </button>
+          <button type="button" onclick="switchProtoTab('socios')" id="proto-tab-socios"
+            class="proto-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition">
+            2. Alta Socios
+          </button>
+          <button type="button" onclick="switchProtoTab('solicitud')" id="proto-tab-solicitud"
+            class="proto-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition">
+            3. Solicitud Ayuda
+          </button>
+          <button type="button" onclick="switchProtoTab('evaluacion')" id="proto-tab-evaluacion"
+            class="proto-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition">
+            4. Evaluación
+          </button>
+        </div>
+      </div>
+
+      <!-- VENTANA DE APLICACIÓN SIGEF SIMULADA -->
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl border-4 border-[#111111] shadow-2xl overflow-hidden">
+        
+        <!-- Barra Superior de Ventana del Sistema -->
+        <div class="bg-[#111111] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#D32F2F]">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#D32F2F]"></span>
+            <span class="w-3 h-3 rounded-full bg-white"></span>
+            <span class="w-3 h-3 rounded-full bg-gray-500"></span>
+            <span class="ml-2 text-xs font-mono text-gray-300">sigef.fundacionfedeh.org.ar</span>
+          </div>
+
+          <!-- Menú Desplegable de Usuario dentro del Prototipo (Prototipo 2-a) -->
+          <div class="relative" id="proto-user-menu-wrapper">
+            <button type="button" onclick="toggleProtoUserMenu()"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-[#D32F2F] text-xs font-extrabold border border-[#D32F2F] hover:bg-red-50 transition">
+              <i class="fa-solid fa-user-circle"></i>
+              <span id="proto-logged-user">Usuario (Secretaría)</span>
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+            <div id="proto-user-dropdown" class="hidden absolute right-0 mt-1.5 w-44 bg-white text-[#111111] rounded-xl shadow-xl border-2 border-[#111111] overflow-hidden z-30">
+              <button type="button" onclick="showSigefModal('info', 'PERFIL DE USUARIO', 'Rol: Personal Administrativo / Secretaría · Comisión 2K5 · Fundación FEDEH.')"
+                class="w-full text-left px-4 py-2 text-xs font-bold hover:bg-[#D32F2F] hover:text-white transition">
+                <i class="fa-solid fa-id-badge mr-2"></i>Usuario / Perfil
+              </button>
+              <button type="button" onclick="switchProtoTab('login'); closeProtoUserMenu();"
+                class="w-full text-left px-4 py-2 text-xs font-bold text-[#D32F2F] hover:bg-[#111111] hover:text-white border-t border-gray-100 transition">
+                <i class="fa-solid fa-right-from-bracket mr-2"></i>Cerrar sesión
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENIDO DE LAS 4 PANTALLAS DE PROTOTIPOS -->
+        <div class="p-6 sm:p-10 bg-white">
+
+          <!-- PANTALLA 1: INICIO DE SESIÓN SIGEF -->
+          <div id="proto-screen-login" class="proto-screen fade-in">
+            <div class="max-w-md mx-auto border-2 border-[#D32F2F] rounded-2xl p-6 sm:p-8 shadow-md bg-white">
+              <div class="text-center mb-6">
+                <h3 class="text-2xl font-black text-[#D32F2F]">Fundación FEDEH - SIGEF</h3>
+                <p class="text-lg font-extrabold text-[#111111] mt-1">Inicio de sesión</p>
+              </div>
+              <form onsubmit="handleProtoLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-bold text-[#111111] mb-1">Usuario :</label>
+                  <input type="text" id="login-user" value="secretaria.fedeh" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm font-medium"
+                    placeholder="Ingrese su usuario" />
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-[#111111] mb-1">Contraseña :</label>
+                  <input type="password" id="login-pass" value="••••••••••••" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm font-medium"
+                    placeholder="Ingrese su contraseña" />
+                </div>
+                <div class="pt-2 flex flex-col items-center gap-3">
+                  <button type="submit"
+                    class="w-full sm:w-44 py-2.5 px-6 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white font-extrabold text-sm shadow transition">
+                    Ingresar
+                  </button>
+                  <button type="button" onclick="showSigefModal('info', 'RECUPERACIÓN DE CONTRASEÑA', 'Se ha enviado un enlace de restablecimiento al correo institucional registrado en SIGEF.')"
+                    class="text-xs font-bold text-[#D32F2F] hover:underline">
+                    Olvidé contraseña
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- PANTALLA 2: REGISTRO / ALTA DE SOCIOS -->
+          <div id="proto-screen-socios" class="proto-screen hidden fade-in">
+            <div class="border-2 border-[#D32F2F] rounded-2xl p-5 sm:p-7 bg-white">
+              <div class="text-center mb-6">
+                <h3 class="text-2xl font-black text-[#D32F2F]">Registro / Alta de socios</h3>
+                <p class="text-xs text-gray-500 mt-1">Tip de demostración: Pruebe verificar el DNI <strong>43.125.080</strong> (ya registrado) o uno nuevo como <strong>38.450.120</strong>.</p>
+              </div>
+
+              <form onsubmit="handleProtoSaveSocio(event)" class="space-y-6">
+                <!-- Sección Datos Personales -->
+                <div>
+                  <h4 class="text-sm font-extrabold uppercase tracking-wider text-[#D32F2F] border-b border-gray-200 pb-1.5 mb-4">
+                    Datos personales
+                  </h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-28 shrink-0">DNI:</label>
+                      <div class="flex gap-2 w-full">
+                        <input type="text" id="socio-dni" value="43.125.080"
+                          class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                          placeholder="xx.xxx.xxx" />
+                        <button type="button" onclick="verifySocioDni()"
+                          class="px-3.5 py-2 rounded-xl border-2 border-[#D32F2F] text-[#D32F2F] hover:bg-[#D32F2F] hover:text-white font-bold text-xs whitespace-nowrap transition">
+                          Verificar DNI
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-40 shrink-0">Fecha de nacimiento:</label>
+                      <input type="date" id="socio-nacimiento" value="1995-08-14"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm" />
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-28 shrink-0">Nombre y Apellido:</label>
+                      <input type="text" id="socio-nombre" value="Juan Carlos Pérez"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                        placeholder="Nombre completo" />
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-40 shrink-0">Teléfono:</label>
+                      <input type="text" id="socio-telefono" value="381-542-8890"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                        placeholder="xxx-xxx-xxxx" />
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-28 shrink-0">Domicilio:</label>
+                      <input type="text" id="socio-domicilio" value="Av. Mate de Luna 1850, SMT"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                        placeholder="Dirección completa" />
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-40 shrink-0">Correo electrónico:</label>
+                      <input type="text" id="socio-email" value="juan.perez@gmail.com"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                        placeholder="usuario@gmail.com" />
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 md:col-span-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-28 shrink-0">Ocupación:</label>
+                      <input type="text" id="socio-ocupacion" value="Ingeniero Civil"
+                        class="w-full md:w-1/2 px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                        placeholder="Profesión u ocupación" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sección Colaboración -->
+                <div>
+                  <h4 class="text-sm font-extrabold uppercase tracking-wider text-[#D32F2F] border-b border-gray-200 pb-1.5 mb-4">
+                    Colaboración
+                  </h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-32 shrink-0">Monto de aporte:</label>
+                      <div class="relative w-full">
+                        <span class="absolute left-3 top-2 text-sm font-bold text-gray-500">$</span>
+                        <input type="number" id="socio-monto" value="15000" min="1"
+                          class="w-full pl-7 pr-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm font-semibold" />
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Medios de pago:</label>
+                      <select id="socio-medio-pago" onchange="toggleCbuField()"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white focus:border-[#D32F2F] focus:outline-none text-sm font-semibold">
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Transferencia" selected>Transferencia</option>
+                        <option value="Tarjeta">Tarjeta</option>
+                      </select>
+                    </div>
+
+                    <div id="cbu-alias-row" class="flex flex-col sm:flex-row sm:items-center gap-2 md:col-span-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-32 shrink-0">CBU / Alias:</label>
+                      <div class="flex gap-2 w-full">
+                        <input type="text" id="socio-cbu" value="FEDEH.APORTE.TUC"
+                          class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                          placeholder="Ingrese CBU (22 dígitos), Alias o N° Tarjeta" />
+                        <button type="button" onclick="validatePaymentMethod()"
+                          class="px-3.5 py-2 rounded-xl bg-[#111111] hover:bg-[#1E1E1E] text-white font-bold text-xs whitespace-nowrap transition">
+                          Validar Pago
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-32 shrink-0">Dona sangre:</label>
+                      <select id="socio-sangre"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white focus:border-[#D32F2F] focus:outline-none text-sm font-semibold">
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                      </select>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Frecuencia:</label>
+                      <select id="socio-frecuencia"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white focus:border-[#D32F2F] focus:outline-none text-sm font-semibold">
+                        <option value="Mensual">Mensual</option>
+                        <option value="Trimestral">Trimestral</option>
+                        <option value="Anual">Anual</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Botones Inferiores -->
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-gray-200">
+                  <button type="button" onclick="resetSocioForm()"
+                    class="px-8 py-2.5 rounded-xl bg-white border-2 border-gray-300 hover:border-[#111111] text-[#D32F2F] font-bold text-sm transition">
+                    Cancelar
+                  </button>
+                  <button type="submit"
+                    class="px-8 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white font-extrabold text-sm shadow-lg transition">
+                    Guardar Socio
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- PANTALLA 3: REGISTRO DE SOLICITUD DE AYUDA -->
+          <div id="proto-screen-solicitud" class="proto-screen hidden fade-in">
+            <div class="border-2 border-[#D32F2F] rounded-2xl p-5 sm:p-7 bg-white">
+              <div class="text-center mb-6">
+                <h3 class="text-2xl font-black text-[#D32F2F]">Registro de Solicitud de Ayuda</h3>
+                <p class="text-xs text-gray-500 mt-1">Caso de Uso 04 · Recepción y Documentación de Requerimientos</p>
+              </div>
+
+              <form onsubmit="handleProtoSaveSolicitud(event)" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Fecha de solicitud:</label>
+                    <input type="date" id="sol-fecha" value="2026-11-28" required
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm" />
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Teléfono:</label>
+                    <input type="text" id="sol-telefono" value="381-612-3490" required
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm" />
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Nombre y Apellido:</label>
+                    <input type="text" id="sol-nombre" value="María Tevez" required
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm" />
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Correo electrónico:</label>
+                    <input type="email" id="sol-email" value="maria.tevez@gmail.com" required
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm" />
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Domicilio:</label>
+                    <input type="text" id="sol-domicilio" value="Barrio Norte, San Miguel de Tucumán" required
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm" />
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label class="text-sm font-bold text-[#111111] sm:w-36 shrink-0">Relación con paciente:</label>
+                    <select id="sol-relacion"
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white focus:border-[#D32F2F] focus:outline-none text-sm font-semibold">
+                      <option value="Paciente">Paciente</option>
+                      <option value="Familiar" selected>Familiar</option>
+                      <option value="Otros">Otros</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-bold text-[#111111] mb-1.5">Tipo de requerimiento / Descripción:</label>
+                  <textarea id="sol-descripcion" rows="3" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                    placeholder="Describa la ayuda, asistencia u orientación solicitada.">Orientación y ayuda con medicación oncológica y asistencia alimentaria durante tratamiento en Hospital Kirchner.</textarea>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <span class="text-sm font-bold text-[#111111]">Estado :</span>
+                  <span class="px-3.5 py-1 rounded-lg bg-red-50 border border-[#D32F2F]/40 text-[#D32F2F] font-extrabold text-xs uppercase">
+                    Pendiente
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-gray-200">
+                  <button type="button" onclick="switchProtoTab('login')"
+                    class="px-8 py-2.5 rounded-xl bg-white border-2 border-gray-300 hover:border-[#111111] text-[#D32F2F] font-bold text-sm transition">
+                    Cancelar
+                  </button>
+                  <button type="submit"
+                    class="px-8 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white font-extrabold text-sm shadow-lg transition">
+                    Registrar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- PANTALLA 4: EVALUACIÓN DE SOLICITUD -->
+          <div id="proto-screen-evaluacion" class="proto-screen hidden fade-in">
+            <div class="border-2 border-[#D32F2F] rounded-2xl p-5 sm:p-7 bg-white max-w-2xl mx-auto">
+              <div class="text-center mb-6">
+                <h3 class="text-2xl font-black text-[#D32F2F]">Evaluación de Solicitud</h3>
+                <p class="text-xs text-gray-500 mt-1">Caso de Uso 05 · Dictamen de Comisión Directiva</p>
+              </div>
+
+              <form onsubmit="handleProtoSaveEvaluacion(event)" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <label class="text-sm font-bold text-[#111111] sm:w-40">N° de solicitud :</label>
+                  <div class="flex gap-2 w-full">
+                    <input type="text" id="eval-num" value="SOL-2026-014"
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 font-mono text-sm font-bold" />
+                    <button type="button" onclick="loadSampleSolicitud()"
+                      class="px-4 py-2 rounded-xl border-2 border-[#D32F2F] text-[#D32F2F] hover:bg-[#D32F2F] hover:text-white font-bold text-xs transition">
+                      Cargar
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Datos de la Solicitud Cargada -->
+                <div class="bg-[#F8F9FA] rounded-xl p-4 border border-gray-200 space-y-1.5 text-sm">
+                  <p><strong class="text-[#111111]">Solicitante :</strong> <span id="eval-solicitante">María Tevez (Familiar)</span></p>
+                  <p><strong class="text-[#111111]">Tipo de Requerimiento :</strong> <span id="eval-tipo">Orientación y ayuda con medicación</span></p>
+                  <p><strong class="text-[#111111]">Estado Actual :</strong> <span id="eval-estado" class="font-extrabold text-[#D32F2F]">EN EVALUACIÓN</span></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <label class="text-sm font-bold text-[#111111] sm:w-40">Recursos Disponibles :</label>
+                  <select id="eval-recursos"
+                    class="w-full sm:w-40 px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold text-sm focus:border-[#D32F2F] focus:outline-none">
+                    <option value="SI" selected>SI</option>
+                    <option value="NO">NO</option>
+                  </select>
+                </div>
+
+                <!-- Botones de Decisión -->
+                <div>
+                  <label class="block text-sm font-bold text-[#111111] mb-2">Decisión :</label>
+                  <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="setEvalDecision('Aprobar')" id="dec-btn-Aprobar"
+                      class="eval-dec-btn px-5 py-2 rounded-xl border-2 border-[#111111] bg-[#111111] text-white font-extrabold text-xs transition">
+                      <i class="fa-solid fa-check mr-1.5"></i>Aprobar
+                    </button>
+                    <button type="button" onclick="setEvalDecision('Rechazar')" id="dec-btn-Rechazar"
+                      class="eval-dec-btn px-5 py-2 rounded-xl border-2 border-[#D32F2F] bg-white text-[#D32F2F] font-extrabold text-xs hover:bg-red-50 transition">
+                      <i class="fa-solid fa-xmark mr-1.5"></i>Rechazar
+                    </button>
+                    <button type="button" onclick="setEvalDecision('Derivar')" id="dec-btn-Derivar"
+                      class="eval-dec-btn px-5 py-2 rounded-xl border-2 border-[#D32F2F] bg-white text-[#D32F2F] font-extrabold text-xs hover:bg-red-50 transition">
+                      <i class="fa-solid fa-share mr-1.5"></i>Derivar
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-bold text-[#111111] mb-1.5">Observaciones / Respuesta :</label>
+                  <textarea id="eval-obs" rows="3" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-[#D32F2F] focus:outline-none text-sm"
+                    placeholder="Detalle la ayuda aprobada, el motivo de rechazo o la institución a la cual se deriva.">Se aprueba entrega de módulo alimentario y coordinación de orientación farmacéutica para retiro el día lunes.</textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-gray-200">
+                  <button type="button" onclick="switchProtoTab('solicitud')"
+                    class="px-8 py-2.5 rounded-xl bg-white border-2 border-gray-300 hover:border-[#111111] text-[#D32F2F] font-bold text-sm transition">
+                    Cancelar
+                  </button>
+                  <button type="submit"
+                    class="px-8 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white font-extrabold text-sm shadow-lg transition">
+                    Guardar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. MODELO DE DOMINIO, SECUENCIA, CONTRATOS Y ESTADOS ==================== -->
+  <section id="modelado" class="py-16 md:py-24 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-black uppercase tracking-widest text-[#D32F2F]">06 · Análisis Orientado a Objetos (UML)</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111111] mt-1">Modelo de Dominio, Secuencia, Contratos y Estados</h2>
+        <p class="text-gray-600 mt-3 text-base sm:text-lg">
+          Artefactos conceptuales y de comportamiento elaborados para el diseño estructural de SIGEF.
+        </p>
+      </div>
+
+      <!-- Pestañas de Navegación de Artefactos UML -->
+      <div class="flex flex-wrap gap-2 mb-8 border-b-2 border-gray-200 pb-4">
+        <button type="button" onclick="switchModelTab('dominio')" id="mod-tab-dominio"
+          class="mod-tab px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#D32F2F] text-white shadow transition">
+          Modelo de Dominio (13 Clases)
+        </button>
+        <button type="button" onclick="switchModelTab('secuencia')" id="mod-tab-secuencia"
+          class="mod-tab px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#F8F9FA] text-[#111111] border border-gray-300 hover:border-[#D32F2F] transition">
+          Diagramas de Secuencia (6)
+        </button>
+        <button type="button" onclick="switchModelTab('contratos')" id="mod-tab-contratos"
+          class="mod-tab px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#F8F9FA] text-[#111111] border border-gray-300 hover:border-[#D32F2F] transition">
+          Contratos de Operación
+        </button>
+        <button type="button" onclick="switchModelTab('estados')" id="mod-tab-estados"
+          class="mod-tab px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#F8F9FA] text-[#111111] border border-gray-300 hover:border-[#D32F2F] transition">
+          Transición de Estados
+        </button>
+      </div>
+
+      <!-- TAB 1: MODELO DE DOMINIO -->
+      <div id="mod-panel-dominio" class="mod-panel fade-in">
+        <div class="bg-[#F8F9FA] rounded-3xl p-6 sm:p-8 border-2 border-[#111111]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h3 class="text-xl font-black text-[#111111]">Clases Conceptuales del Dominio SIGEF</h3>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#111111] text-white">2 Subsistemas Integrados</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Subsistema 1: Gestión de Socios -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-[#111111]">
+              <h4 class="text-sm font-black uppercase tracking-wider text-[#D32F2F] mb-4 pb-2 border-b border-gray-200">
+                <i class="fa-solid fa-users-gear mr-1.5"></i>Subsistema Administración de Socios
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="border-2 border-[#111111] rounded-xl overflow-hidden">
+                  <div class="bg-[#111111] text-white px-3 py-1.5 font-bold text-xs">PersonalAdministrativo</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- nombre</p>
+                    <p>- apellido</p>
+                    <p>- correoElectronico</p>
+                  </div>
+                </div>
+
+                <div class="border-2 border-[#D32F2F] rounded-xl overflow-hidden">
+                  <div class="bg-[#D32F2F] text-white px-3 py-1.5 font-bold text-xs">Socio</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- tipoDocumento, dni</p>
+                    <p>- nombre, apellido</p>
+                    <p>- fechaNacimiento, domicilio</p>
+                    <p>- telefono, correoElectronico</p>
+                    <p>- ocupacion, disposicionDonarSangre</p>
+                    <p>- estadoSocio</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">FichaAsociacion</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- fechaFicha</p>
+                    <p>- montoComprometido</p>
+                    <p>- frecuenciaAporte</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">MedioDePago</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- tipoMedio</p>
+                    <p>- datosPago</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">Aporte</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- fechaAporte</p>
+                    <p>- montoAbonado</p>
+                    <p>- comprobanteReferencia</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">PadronSocios</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- anioPeriodo</p>
+                    <p>- cantidadMiembros</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subsistema 2: Solicitudes de Ayuda -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-[#D32F2F]">
+              <h4 class="text-sm font-black uppercase tracking-wider text-[#D32F2F] mb-4 pb-2 border-b border-gray-200">
+                <i class="fa-solid fa-hand-holding-heart mr-1.5"></i>Subsistema Asistencia y Solicitudes
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="border-2 border-[#D32F2F] rounded-xl overflow-hidden">
+                  <div class="bg-[#D32F2F] text-white px-3 py-1.5 font-bold text-xs">SolicitudDeAyuda</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- idSolicitud, fechaSolicitud</p>
+                    <p>- tipoRequerimiento</p>
+                    <p>- descripcionNecesidad</p>
+                    <p>- estadoSolicitud</p>
+                  </div>
+                </div>
+
+                <div class="border-2 border-[#111111] rounded-xl overflow-hidden">
+                  <div class="bg-[#111111] text-white px-3 py-1.5 font-bold text-xs">EvaluacionDeAyuda</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- fechaEvaluacion</p>
+                    <p>- decision</p>
+                    <p>- recursosDisponibles</p>
+                    <p>- observaciones</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">ComisionDirectiva</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- periodoGestion</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">TipoRequerimiento</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- nombreTipo</p>
+                    <p>- descripcion</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">Respuesta</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>- fechaRespuesta</p>
+                    <p>- medioNotificacion</p>
+                    <p>- detalleRespuesta</p>
+                  </div>
+                </div>
+
+                <div class="border border-gray-400 rounded-xl overflow-hidden">
+                  <div class="bg-gray-800 text-white px-3 py-1.5 font-bold text-xs">Solicitante & Paciente</div>
+                  <div class="p-2.5 text-xs font-mono text-gray-700 space-y-0.5">
+                    <p>Solicitante: dni, nombre, tel, dom, relacion</p>
+                    <p>Paciente: nombreCompleto, diagnostico</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DIAGRAMAS DE SECUENCIA -->
+      <div id="mod-panel-secuencia" class="mod-panel hidden fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-[#F8F9FA] rounded-2xl p-5 border-2 border-[#111111]">
+            <span class="px-2.5 py-1 rounded bg-[#D32F2F] text-white text-xs font-black">DS 01</span>
+            <h4 class="text-base font-extrabold text-[#111111] mt-2 mb-3">Registrar nuevo socio</h4>
+            <ol class="text-xs font-mono text-gray-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-gray-200">
+              <li>1. registrarSocio()</li>
+              <li>2. ingresarDocumento(tipo, dni)</li>
+              <li>3. [alt] Verifica documento existente</li>
+              <li>4. enviarFormulario(datos...)</li>
+              <li>5. [alt] Valida datos personales</li>
+              <li>6. guardarFichero() & confirmaRegistro()</li>
+            </ol>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-5 border border-gray-300">
+            <span class="px-2.5 py-1 rounded bg-[#111111] text-white text-xs font-black">DS 02</span>
+            <h4 class="text-base font-extrabold text-[#111111] mt-2 mb-3">Gestionar medio de pago</h4>
+            <ol class="text-xs font-mono text-gray-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-gray-200">
+              <li>1. buscarSocio(dni)</li>
+              <li>2. seleccionarCambioDeMedioDePago()</li>
+              <li>3. ingresarMedioDePago(tipo, datos, monto, frec)</li>
+              <li>4. [alt] Valida CBU/Alias/Tarjeta</li>
+              <li>5. confirmarCambio() -> historial</li>
+            </ol>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-5 border border-gray-300">
+            <span class="px-2.5 py-1 rounded bg-[#111111] text-white text-xs font-black">DS 03</span>
+            <h4 class="text-base font-extrabold text-[#111111] mt-2 mb-3">Consultar y modificar padrón</h4>
+            <ol class="text-xs font-mono text-gray-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-gray-200">
+              <li>1. ingresarCriterio(nombre, dni, estado...)</li>
+              <li>2. seleccionarSocio(dni)</li>
+              <li>3. [opt] modificarDatosDelSocio(...)</li>
+              <li>4. [opt] darDeBajaOSuspenderSocio()</li>
+              <li>5. Actualiza estado a INACTIVO</li>
+            </ol>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-5 border-2 border-[#D32F2F]">
+            <span class="px-2.5 py-1 rounded bg-[#D32F2F] text-white text-xs font-black">DS 04</span>
+            <h4 class="text-base font-extrabold text-[#111111] mt-2 mb-3">Registrar solicitud de ayuda</h4>
+            <ol class="text-xs font-mono text-gray-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-gray-200">
+              <li>1. registrarSolicitud()</li>
+              <li>2. ingresarDocumentacion(tipo, dni, rel)</li>
+              <li>3. ingresarDetalleDeSolicitud(tipoReq, desc)</li>
+              <li>4. Crea solicitud "Pendiente de evaluación"</li>
+            </ol>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-5 border border-gray-300">
+            <span class="px-2.5 py-1 rounded bg-[#111111] text-white text-xs font-black">DS 05</span>
+            <h4 class="text-base font-extrabold text-[#111111] mt-2 mb-3">Evaluar solicitud de ayuda</h4>
+            <ol class="text-xs font-mono text-gray-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-gray-200">
+              <li>1. evaluarSolicitudDeAyuda()</li>
+              <li>2. seleccionarSolicitud(idSolicitud)</li>
+              <li>3. registrarEvaluacion(decision, obs, just)</li>
+              <li>4. [alt] Rechazar / Aprobar -> actualiza estado</li>
+            </ol>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-5 border border-gray-300">
+            <span class="px-2.5 py-1 rounded bg-[#111111] text-white text-xs font-black">DS 06</span>
+            <h4 class="text-base font-extrabold text-[#111111] mt-2 mb-3">Registrar respuesta y notificar</h4>
+            <ol class="text-xs font-mono text-gray-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-gray-200">
+              <li>1. accederAEvaluacionesPendientes()</li>
+              <li>2. seleccionarSolicitud(idSolicitud)</li>
+              <li>3. registrarComunicacion(canal, detalle)</li>
+              <li>4. notificarSolicitud() -> "Notificada/Concluida"</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CONTRATOS DE OPERACIÓN -->
+      <div id="mod-panel-contratos" class="mod-panel hidden fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-[#F8F9FA] rounded-2xl p-6 border-2 border-[#111111]">
+            <span class="text-xs font-bold uppercase text-[#D32F2F]">Diagrama 1 · Contrato 3</span>
+            <h4 class="text-lg font-black text-[#111111] mt-1 mb-3 font-mono">enviarFormulario(...)</h4>
+            <p class="text-xs text-gray-600 mb-2"><strong>Referencia:</strong> CU "Registrar nuevo socio colaborador"</p>
+            <p class="text-xs text-gray-600 mb-3"><strong>Precondición:</strong> Registro de socio en curso y DNI no perteneciente a otro socio.</p>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-xs text-gray-700 space-y-1">
+              <p class="font-bold text-[#111111]">Postcondiciones:</p>
+              <p>• Se modifican los atributos personales de <code class="text-[#D32F2F]">Socio</code>.</p>
+              <p>• Se crea instancia <code class="text-[#D32F2F]">FichaAsociacion</code> (monto y frecuencia).</p>
+              <p>• Se crea instancia <code class="text-[#D32F2F]">MedioDePago</code> y se asocia a la ficha.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-6 border-2 border-[#111111]">
+            <span class="text-xs font-bold uppercase text-[#D32F2F]">Diagrama 2 · Contrato 4</span>
+            <h4 class="text-lg font-black text-[#111111] mt-1 mb-3 font-mono">confirmarCambio()</h4>
+            <p class="text-xs text-gray-600 mb-2"><strong>Referencia:</strong> CU "Gestionar medio de pago del socio"</p>
+            <p class="text-xs text-gray-600 mb-3"><strong>Precondición:</strong> Socio encontrado y datos de pago ingresados válidos.</p>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-xs text-gray-700 space-y-1">
+              <p class="font-bold text-[#111111]">Postcondiciones:</p>
+              <p>• Se crea nueva instancia <code class="text-[#D32F2F]">MedioDePago</code> y se asocia a <code class="text-[#D32F2F]">FichaAsociacion</code>.</p>
+              <p>• Se actualizan montoComprometido y frecuenciaAporte.</p>
+              <p>• Se registra el cambio en el historial del socio.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-6 border-2 border-[#D32F2F]">
+            <span class="text-xs font-bold uppercase text-[#D32F2F]">Diagrama 5 · Contrato 3</span>
+            <h4 class="text-lg font-black text-[#111111] mt-1 mb-3 font-mono">registrarEvaluacion(...)</h4>
+            <p class="text-xs text-gray-600 mb-2"><strong>Referencia:</strong> CU "Evaluar solicitud de ayuda"</p>
+            <p class="text-xs text-gray-600 mb-3"><strong>Precondición:</strong> Solicitud seleccionada pendiente de evaluación.</p>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-xs text-gray-700 space-y-1">
+              <p class="font-bold text-[#111111]">Postcondiciones:</p>
+              <p>• Se crea instancia <code class="text-[#D32F2F]">EvaluacionDeAyuda</code> con fecha, decisión y observaciones.</p>
+              <p>• Se asocia la evaluación con <code class="text-[#D32F2F]">SolicitudDeAyuda</code>.</p>
+              <p>• Se modifica <code class="text-[#D32F2F]">estadoSolicitud</code> a aprobada/coordinada o rechazada.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#F8F9FA] rounded-2xl p-6 border-2 border-[#D32F2F]">
+            <span class="text-xs font-bold uppercase text-[#D32F2F]">Diagrama 6 · Contrato 4</span>
+            <h4 class="text-lg font-black text-[#111111] mt-1 mb-3 font-mono">notificarSolicitud()</h4>
+            <p class="text-xs text-gray-600 mb-2"><strong>Referencia:</strong> CU "Registrar respuesta y notificar al solicitante"</p>
+            <p class="text-xs text-gray-600 mb-3"><strong>Precondición:</strong> Existe una respuesta registrada para la solicitud.</p>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-xs text-gray-700 space-y-1">
+              <p class="font-bold text-[#111111]">Postcondiciones:</p>
+              <p>• Se registra <code class="text-[#D32F2F]">fechaRespuesta</code> en la instancia <code class="text-[#D32F2F]">Respuesta</code>.</p>
+              <p>• Se actualiza <code class="text-[#D32F2F]">estadoSolicitud</code> a notificada/concluida.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: DIAGRAMA DE TRANSICIÓN DE ESTADOS -->
+      <div id="mod-panel-estados" class="mod-panel hidden fade-in">
+        <div class="bg-[#111111] text-white rounded-3xl p-6 sm:p-10 border-4 border-[#D32F2F]">
+          <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D32F2F]">Objeto: SolicitudDeAyuda</span>
+            <h3 class="text-2xl font-black text-white mt-1">Diagrama de Transición de Estados</h3>
+          </div>
+
+          <div class="flex flex-col items-center space-y-4 max-w-2xl mx-auto">
+            <!-- Estado Inicial -->
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-white border-4 border-[#D32F2F]"></span>
+              <span class="text-xs font-mono text-gray-300">Inicio · Recepción de solicitud</span>
+            </div>
+            <i class="fa-solid fa-arrow-down text-[#D32F2F]"></i>
+
+            <!-- RECIBIDA -->
+            <div class="w-64 py-3.5 px-6 rounded-2xl bg-[#1E1E1E] border-2 border-white text-center font-black tracking-wider shadow">
+              RECIBIDA
+            </div>
+            <i class="fa-solid fa-arrow-down text-[#D32F2F]"></i>
+
+            <!-- EN EVALUACIÓN -->
+            <div class="w-64 py-3.5 px-6 rounded-2xl bg-[#1E1E1E] border-2 border-[#D32F2F] text-center font-black tracking-wider shadow">
+              EN EVALUACIÓN
+            </div>
+
+            <!-- Bifurcación -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full pt-2">
+              <div class="flex flex-col items-center">
+                <span class="text-xs text-gray-300 mb-2 font-semibold">[Recursos disponibles = SI]</span>
+                <div class="w-full py-3.5 px-5 rounded-2xl bg-[#D32F2F] text-white text-center font-black tracking-wider shadow">
+                  APROBADA
+                </div>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="text-xs text-gray-300 mb-2 font-semibold">[Recursos disponibles = NO]</span>
+                <div class="w-full py-3.5 px-5 rounded-2xl bg-[#1E1E1E] border-2 border-gray-500 text-gray-200 text-center font-black tracking-wider shadow">
+                  NO DISPONIBLE
+                </div>
+              </div>
+            </div>
+
+            <i class="fa-solid fa-arrow-down text-[#D32F2F] pt-2"></i>
+
+            <!-- FINALIZADA -->
+            <div class="w-64 py-3.5 px-6 rounded-2xl bg-white text-[#111111] border-2 border-[#D32F2F] text-center font-black tracking-wider shadow-lg">
+              FINALIZADA
+            </div>
+            <i class="fa-solid fa-arrow-down text-[#D32F2F]"></i>
+
+            <!-- Estado Final -->
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#D32F2F] border-4 border-white"></span>
+              <span class="text-xs font-mono text-gray-300">Fin · Solicitante notificado formalmente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 7. VIABILIDAD Y CIERRE ==================== -->
+  <section id="viabilidad" class="py-16 md:py-24 bg-[#F8F9FA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-[#D32F2F]">07 · Factibilidad y Cierre del Proyecto</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111111] mt-1">Estudio de Viabilidad y Conclusiones</h2>
+        <p class="text-gray-600 mt-3 text-base sm:text-lg">
+          Análisis técnico, económico, operacional y conclusiones finales del Trabajo Final Integrador.
+        </p>
+      </div>
+
+      <!-- 3 Pilares de Viabilidad -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        
+        <!-- Viabilidad Técnica -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-[#111111] shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-[#111111] text-white flex items-center justify-center">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#111111]">Viabilidad Técnica</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm text-gray-700">
+            <li><strong>Hardware existente:</strong> 2 PC de escritorio, 3 teclados/mouses, 1 escáner documental, 1 impresora láser y banda ancha.</li>
+            <li><strong>Equipamiento recomendado:</strong> 2 PC (Core i7 / Ryzen 5, 16GB RAM, SSD 512GB), 2 lectores DNI/Barcode, impresora multifunción y router.</li>
+            <li><strong>Software & BD:</strong> Windows 10/11, Aplicación Web y motor relacional Open Source <strong>PostgreSQL</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Viabilidad Económica -->
+        <div class="bg-[#111111] text-white rounded-2xl p-6 border-2 border-[#D32F2F] shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#D32F2F] text-white flex items-center justify-center">
+                <i class="fa-solid fa-coins"></i>
+              </div>
+              <h3 class="text-lg font-extrabold">Viabilidad Económica</h3>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center bg-[#1E1E1E] px-3.5 py-2.5 rounded-xl">
+              <span class="text-gray-300">Hardware y Garantías</span>
+              <span class="font-mono font-bold text-white">$ 3.160.000 ARS</span>
+            </div>
+            <div class="flex justify-between items-center bg-[#1E1E1E] px-3.5 py-2.5 rounded-xl">
+              <span class="text-gray-300">Software, Hosting y SSL (12m)</span>
+              <span class="font-mono font-bold text-white">$ 120.000 ARS</span>
+            </div>
+            <div class="flex justify-between items-center bg-[#1E1E1E] px-3.5 py-2.5 rounded-xl">
+              <span class="text-gray-300">Desarrollo y Personal</span>
+              <span class="font-mono font-bold text-white">$ 7.200.000 ARS</span>
+            </div>
+            <div class="flex justify-between items-center bg-[#D32F2F] px-4 py-3 rounded-xl mt-2">
+              <span class="font-extrabold uppercase text-xs tracking-wider">Total Presupuestado</span>
+              <span class="font-mono font-black text-base">$ 10.480.000 ARS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Viabilidad Operacional -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-[#111111] shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-[#D32F2F] text-white flex items-center justify-center">
+              <i class="fa-solid fa-people-arrows"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#111111]">Viabilidad Operacional</h3>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed mb-3">
+            Alta predisposición del personal de Secretaría y de la Comisión Directiva para adoptar SIGEF y reemplazar planillas manuales en papel.
+          </p>
+          <div class="bg-red-50 rounded-xl p-3 border border-[#D32F2F]/30 text-xs text-gray-700">
+            <strong>Plan de transición (4 semanas):</strong> Incluye guías de uso, demostraciones prácticas y capacitación inicial para mitigar riesgos operativos.
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusión Final -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#111111] shadow-md">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="text-xs font-black uppercase tracking-widest text-[#D90429]">Conclusión del Trabajo Final Integrador</span>
+            <h3 class="text-2xl font-black text-[#0D0D0D]">Aporte de SIGEF a la Fundación FEDEH</h3>
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+              La implementación de <strong>SIGEF</strong> centraliza la información administrativa de socios colaboradores y solicitudes de ayuda en una única base de datos confiable, reduciendo duplicaciones, agilizando la evaluación de la Comisión Directiva y fortaleciendo la capacidad de respuesta solidaria de la Fundación FEDEH en Tucumán.
+            </p>
+          </div>
+          <a href="#contacto-ubicacion" class="px-6 py-3.5 rounded-xl bg-[#0D0D0D] hover:bg-[#D90429] text-white font-bold text-sm transition shrink-0 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot"></i> Contacto y Ubicación
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 8. CONTACTO, REDES SOCIALES Y UBICACIÓN DE FUNDACIÓN FEDEH ==================== -->
+  <section id="contacto-ubicacion" class="py-16 md:py-24 bg-[#0D0D0D] text-white border-t-4 border-[#D90429]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Encabezado de Sección -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-3xl">
+          <span class="text-xs font-black uppercase tracking-widest text-[#D90429]">08 · Canales Institucionales y Sede</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Contacto, Redes Sociales y Ubicación</h2>
+          <p class="text-gray-300 mt-3 text-base sm:text-lg">
+            Vías oficiales de comunicación de la <strong>Fundación FEDEH</strong> para consultas de socios colaboradores, recepción de solicitudes de ayuda, campañas de donación de sangre y atención presencial en Tucumán.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#1A1A1A] border border-gray-800 text-xs font-bold text-gray-200">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#D90429] animate-pulse"></span>
+          <span>San Miguel de Tucumán · Tucumán, Argentina</span>
+        </div>
+      </div>
+
+      <!-- BLOQUE SUPERIOR: CANALES DE CONTACTO DIRECTO (4 TARJETAS) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        
+        <!-- 1. WhatsApp Institucional -->
+        <div class="bg-[#1A1A1A] rounded-2xl p-6 border-2 border-[#D90429] flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-[#D90429] text-white flex items-center justify-center text-xl">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded bg-white text-[#0D0D0D]">Canal Principal</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">WhatsApp Institucional</h3>
+            <p class="text-xs text-gray-400 mt-1">Consultas de socios y solicitudes de ayuda o asistencia.</p>
+            <p id="fedeh-whatsapp-text" class="text-base font-mono font-bold text-white mt-3">+54 9 381 555-3334</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-800 flex items-center gap-2">
+            <a href="https://wa.me/5493815553334?text=Hola%20Fundaci%C3%B3n%20FEDEH,%20me%20comunico%20desde%20la%20presentaci%C3%B3n%20de%20SIGEF." target="_blank" rel="noopener noreferrer"
+              class="flex-1 py-2 px-3 rounded-xl bg-[#D90429] hover:bg-[#B8001F] text-white text-xs font-extrabold text-center transition">
+              Abrir Chat
+            </a>
+            <button type="button" onclick="copyToClipboard('+54 9 381 555-3334', 'Número de WhatsApp')"
+              class="py-2 px-3 rounded-xl bg-white hover:bg-gray-200 text-[#0D0D0D] text-xs font-extrabold transition" title="Copiar número">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Teléfono Administrativo -->
+        <div class="bg-[#1A1A1A] rounded-2xl p-6 border border-gray-800 hover:border-[#D90429] transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-white text-[#0D0D0D] flex items-center justify-center text-lg">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Secretaría</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Llamadas Telefónicas</h3>
+            <p class="text-xs text-gray-400 mt-1">Atención administrativa, orientación y coordinación de turnos.</p>
+            <p class="text-base font-mono font-bold text-white mt-3">(0381) 422-8940</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-800 flex items-center gap-2">
+            <a href="tel:+543814228940"
+              class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-gray-200 text-[#0D0D0D] text-xs font-extrabold text-center transition">
+              Llamar Ahora
+            </a>
+            <button type="button" onclick="copyToClipboard('(0381) 422-8940', 'Teléfono administrativo')"
+              class="py-2 px-3 rounded-xl bg-[#0D0D0D] border border-gray-700 hover:border-[#D90429] text-white text-xs font-extrabold transition" title="Copiar teléfono">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Correo Electrónico Institucional -->
+        <div class="bg-[#1A1A1A] rounded-2xl p-6 border border-gray-800 hover:border-[#D90429] transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-[#D90429] text-white flex items-center justify-center text-lg">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Correo Oficial</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Correo Electrónico</h3>
+            <p class="text-xs text-gray-400 mt-1">Envío de documentación, fichas de socios y derivaciones.</p>
+            <p class="text-xs sm:text-sm font-mono font-bold text-white mt-3 break-all">contacto@fundacionfedeh.org.ar</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-800 flex items-center gap-2">
+            <a href="mailto:contacto@fundacionfedeh.org.ar?subject=Consulta%20Institucional%20-%20Fundaci%C3%B3n%20FEDEH"
+              class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-gray-200 text-[#0D0D0D] text-xs font-extrabold text-center transition">
+              Enviar Correo
+            </a>
+            <button type="button" onclick="copyToClipboard('contacto@fundacionfedeh.org.ar', 'Correo institucional')"
+              class="py-2 px-3 rounded-xl bg-[#0D0D0D] border border-gray-700 hover:border-[#D90429] text-white text-xs font-extrabold transition" title="Copiar correo">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Atención Presencial -->
+        <div class="bg-[#1A1A1A] rounded-2xl p-6 border border-gray-800 hover:border-[#D90429] transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-white text-[#0D0D0D] flex items-center justify-center text-lg">
+                <i class="fa-solid fa-building-user"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#D90429]">Presencial</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Atención en Sede</h3>
+            <p class="text-xs text-gray-400 mt-1">Recepción directa de pacientes, familiares y colaboradores.</p>
+            <p class="text-xs font-bold text-gray-200 mt-3">Lunes a Viernes · 08:30 a 17:00 hs</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-800">
+            <a href="#mapa-fedeh"
+              class="block w-full py-2 px-3 rounded-xl bg-[#D90429] hover:bg-[#B8001F] text-white text-xs font-extrabold text-center transition">
+              Ver Ubicación en Mapa
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BLOQUE INFERIOR: UBICACIÓN CON MAPA EMBEBIDO + REDES SOCIALES OFICIALES -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Columna Izquierda (7 cols): Ubicación de la Fundación FEDEH -->
+        <div id="mapa-fedeh" class="lg:col-span-7 bg-white text-[#0D0D0D] rounded-3xl p-6 sm:p-8 border-4 border-[#D90429] shadow-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-gray-200">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#D90429] text-white flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-black uppercase tracking-wider text-[#D90429]">Ubicación Institucional</span>
+                  <h3 class="text-xl font-black text-[#0D0D0D]">Sede y Centro Hemato-Oncológico FEDEH</h3>
+                </div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fundacion+FEDEH+San+Miguel+de+Tucuman" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-[#0D0D0D] hover:bg-[#D90429] text-white text-xs font-extrabold transition flex items-center gap-2">
+                <i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar
+              </a>
+            </div>
+
+            <!-- Detalles Geográficos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5 text-sm">
+              <div class="bg-[#F8F9FA] p-4 rounded-2xl border border-gray-200">
+                <p class="text-xs font-black uppercase text-[#D90429] mb-1">Sede Principal · Administración</p>
+                <p class="font-bold text-[#0D0D0D]">San Miguel de Tucumán</p>
+                <p class="text-xs text-gray-600 mt-0.5">Tucumán, Argentina (CP T4000) · Área de influencia NOA</p>
+              </div>
+              <div class="bg-[#F8F9FA] p-4 rounded-2xl border border-gray-200">
+                <p class="text-xs font-black uppercase text-[#0D0D0D] mb-1">Centro de Día y Contención</p>
+                <p class="font-bold text-[#0D0D0D]">Gran San Miguel de Tucumán / Yerba Buena</p>
+                <p class="text-xs text-gray-600 mt-0.5">Referencia regional para pacientes hemato-oncológicos</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa Interactivo Embebido de Google Maps -->
+          <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border-2 border-[#0D0D0D] bg-gray-100 relative">
+            <iframe
+              title="Ubicación Fundación FEDEH - San Miguel de Tucumán"
+              src="https://www.google.com/maps?q=Fundacion%20FEDEH%20San%20Miguel%20de%20Tucuman&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Columna Derecha (5 cols): Redes Sociales Oficiales de Fundación FEDEH -->
+        <div class="lg:col-span-5 bg-[#1A1A1A] rounded-3xl p-6 sm:p-8 border-2 border-gray-800 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-[#D90429]">Comunidad y Difusión Solidaria</span>
+            <h3 class="text-2xl font-black text-white mt-1">Redes Sociales Oficiales</h3>
+            <p class="text-sm text-gray-300 mt-2 leading-relaxed">
+              Canales digitales utilizados por Fundación FEDEH para campañas de donación de sangre, eventos solidarios, difusión institucional y captación de nuevos socios colaboradores.
+            </p>
+
+            <!-- Lista de Redes Sociales con Íconos SVG Nítidos -->
+            <div class="space-y-3.5 mt-6">
+              
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/fundacionfedeh/" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-2xl bg-[#0D0D0D] border border-gray-800 hover:border-[#D90429] group transition">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-[#D90429] text-white flex items-center justify-center shrink-0">
+                    <!-- SVG Nítido Instagram -->
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-extrabold text-white group-hover:text-[#D90429] transition">Instagram</p>
+                    <p class="text-xs text-gray-400">@fundacionfedeh · Campañas y novedades</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-white"></i>
+              </a>
+
+              <!-- Facebook -->
+              <a href="https://www.facebook.com/fundacionfedeh/" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-2xl bg-[#0D0D0D] border border-gray-800 hover:border-[#D90429] group transition">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-white text-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <!-- SVG Nítido Facebook -->
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-extrabold text-white group-hover:text-[#D90429] transition">Facebook</p>
+                    <p class="text-xs text-gray-400">Fundación FEDEH · Comunidad y eventos</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-white"></i>
+              </a>
+
+              <!-- YouTube / Difusión Institucional -->
+              <a href="https://www.youtube.com/results?search_query=Fundacion+FEDEH+Tucuman" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-2xl bg-[#0D0D0D] border border-gray-800 hover:border-[#D90429] group transition">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-[#D90429] text-white flex items-center justify-center shrink-0">
+                    <!-- SVG Nítido YouTube -->
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-extrabold text-white group-hover:text-[#D90429] transition">YouTube · Difusión</p>
+                    <p class="text-xs text-gray-400">Concientización y testimonios institucionales</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-white"></i>
+              </a>
+
+              <!-- Sitio Web Oficial -->
+              <a href="https://fundacionfedeh.org.ar" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-2xl bg-[#0D0D0D] border border-gray-800 hover:border-[#D90429] group transition">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-white text-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <!-- SVG Nítido Web -->
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-extrabold text-white group-hover:text-[#D90429] transition">Portal Web Institucional</p>
+                    <p class="text-xs text-gray-400">www.fundacionfedeh.org.ar</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-white"></i>
+              </a>
+
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+            <span><i class="fa-solid fa-droplet text-[#D90429] mr-1.5"></i>Campañas permanentes de donación de sangre</span>
+            <a href="#inicio" class="font-bold text-white hover:text-[#D90429] transition">Subir ↑</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#0D0D0D] text-gray-400 py-10 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
+      <div class="text-center md:text-left">
+        <p class="text-white font-black text-sm">SIGEF · Sistema Integral de Gestión para Fundación FEDEH</p>
+        <p class="mt-1">San Miguel de Tucumán, Tucumán, Argentina · Tel: (0381) 422-8940 · contacto@fundacionfedeh.org.ar</p>
+        <p class="mt-0.5 text-gray-500">Universidad Tecnológica Nacional · Facultad Regional Tucumán · Ingeniería en Sistemas de Información (2026)</p>
+      </div>
+
+      <!-- Accesos rápidos a redes en footer -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.instagram.com/fundacionfedeh/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Fundación FEDEH"
+          class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-gray-700 hover:border-[#D90429] hover:bg-[#D90429] text-white flex items-center justify-center transition">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/fundacionfedeh/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Fundación FEDEH"
+          class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-gray-700 hover:border-[#D90429] hover:bg-[#D90429] text-white flex items-center justify-center transition">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/5493815553334" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Fundación FEDEH"
+          class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-gray-700 hover:border-[#D90429] hover:bg-[#D90429] text-white flex items-center justify-center transition">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+
+      <div class="text-center md:text-right">
+        <p class="text-gray-300 font-semibold">Cátedra: Análisis de Sistemas · Comisión 2K5</p>
+        <p class="text-[#D90429] font-bold mt-0.5">Ing. Adriana Sueldo · Ing. Alexandra Dufour</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE NOTIFICACIÓN ESTILO SIGEF (SIN ALERT) ==================== -->
+  <div id="sigef-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white text-[#111111] rounded-2xl max-w-md w-full border-2 border-[#111111] shadow-2xl overflow-hidden fade-in">
+      <div id="sigef-modal-header" class="px-6 py-4 bg-[#111111] text-white flex items-center gap-3 border-b-2 border-[#D32F2F]">
+        <i id="sigef-modal-icon" class="fa-solid fa-circle-info text-[#D32F2F] text-xl"></i>
+        <h4 id="sigef-modal-title" class="font-black text-base tracking-wide uppercase">SIGEF - NOTIFICACIÓN</h4>
+      </div>
+      <div class="p-6">
+        <p id="sigef-modal-body" class="text-sm text-gray-700 leading-relaxed"></p>
+        <div id="sigef-modal-extra" class="mt-4 hidden"></div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="closeSigefModal()"
+            class="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#D32F2F] text-white font-bold text-sm transition">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATOS DE REGLAS DE NEGOCIO (RN01 - RN18)
+    // ---------------------------------------------------------
+    const businessRules = [
+      { id: 'RN01', cat: 'socios', origin: 'Incorporación de socios', text: 'Toda persona que desee incorporarse como socio deberá completar la ficha obligatoria (datos personales, monto, frecuencia, medio de pago y donación de sangre).' },
+      { id: 'RN02', cat: 'socios', origin: 'Gestión de medios de pago', text: 'Los aportes podrán efectuarse mediante efectivo, transferencia bancaria, débito automático, tarjeta de crédito o débito, modificables a pedido del socio.' },
+      { id: 'RN03', cat: 'socios', origin: 'Procedimiento medios de pago', text: 'Una vez registrado el monto y frecuencia del aporte, debe derivarse obligatoriamente al subproceso de gestión de medios de pago.' },
+      { id: 'RN04', cat: 'socios', origin: 'Validación de datos', text: 'Si existen datos incompletos o erróneos en la ficha, se solicita corrección; el socio no podrá incorporarse al padrón mientras persistan inconsistencias.' },
+      { id: 'RN05', cat: 'socios', origin: 'Administración de socios', text: 'Validada la información y confirmado el medio de pago, el socio ingresa al padrón de colaboradores activos para seguimiento.' },
+      { id: 'RN06', cat: 'socios', origin: 'Actualización de datos', text: 'La información de los socios deberá mantenerse actualizada para garantizar su correcta identificación y gestión.' },
+      { id: 'RN07', cat: 'ayuda', origin: 'Recepción de solicitudes', text: 'Toda solicitud recibida (WhatsApp, teléfono, redes o presencial) debe registrarse con nombre, teléfono, domicilio, relación con paciente y necesidad.' },
+      { id: 'RN08', cat: 'ayuda', origin: 'Asistencia al paciente', text: 'Se considera ayuda a la entrega de recursos materiales o económicos (alimentos, agua, boletos, artículos de higiene, alojamiento, etc.).' },
+      { id: 'RN09', cat: 'ayuda', origin: 'Asistencia al paciente', text: 'Se considera asistencia al acompañamiento y gestión institucional (coordinación de entregas, traslados y trámites).' },
+      { id: 'RN10', cat: 'ayuda', origin: 'Orientación al beneficiario', text: 'Se considera orientación al asesoramiento e indicaciones sobre cómo proceder o a qué institución derivarse.' },
+      { id: 'RN11', cat: 'ayuda', origin: 'Clasificación de solicitudes', text: 'Toda solicitud debe clasificarse antes de su evaluación (orientación médica, alimentaria, económica, alojamiento, traslado, acompañamiento o derivación).' },
+      { id: 'RN12', cat: 'ayuda', origin: 'Evaluación de solicitudes', text: 'Ningún colaborador podrá aprobar una ayuda de forma individual sin previa evaluación del equipo o la Comisión Directiva.' },
+      { id: 'RN13', cat: 'ayuda', origin: 'Evaluación de recursos', text: 'La Comisión Directiva debe verificar la disponibilidad de recursos económicos, materiales y humanos antes de dictaminar.' },
+      { id: 'RN14', cat: 'ayuda', origin: 'Atención al beneficiario', text: 'Si no hay recursos suficientes, se informa al solicitante y se brinda orientación o derivación a otra institución.' },
+      { id: 'RN15', cat: 'ayuda', origin: 'Atención al beneficiario', text: 'Si hay recursos disponibles, se determina el tipo exacto de ayuda o asistencia a otorgar.' },
+      { id: 'RN16', cat: 'ayuda', origin: 'Coordinación de ayudas', text: 'Definida la respuesta, debe coordinarse la entrega o prestación antes de cerrar el proceso.' },
+      { id: 'RN17', cat: 'ayuda', origin: 'Seguimiento administrativo', text: 'Toda solicitud atendida debe registrar la respuesta brindada para control administrativo y consultas futuras.' },
+      { id: 'RN18', cat: 'ayuda', origin: 'Cierre de solicitudes', text: 'El proceso finaliza únicamente cuando el solicitante recibe una respuesta formal (aprobada, rechazada o derivada).' }
+    ];
+
+    function filterRules(category) {
+      const grid = document.getElementById('rules-grid');
+      const filtered = category === 'all' ? businessRules : businessRules.filter(r => r.cat === category);
+
+      // Actualizar botones activos
+      document.querySelectorAll('.rule-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#111111]', 'text-white');
+        btn.classList.add('bg-white', 'text-[#111111]', 'border', 'border-gray-300');
+      });
+      const activeBtn = document.getElementById('btn-rule-' + category);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'text-[#111111]', 'border', 'border-gray-300');
+        activeBtn.classList.add('bg-[#111111]', 'text-white');
+      }
+
+      grid.innerHTML = filtered.map(rule => `
+        <div class="bg-white rounded-2xl p-4 border border-gray-200 hover:border-[#D32F2F] transition shadow-sm fade-in">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md ${rule.cat === 'socios' ? 'bg-[#111111]' : 'bg-[#D32F2F]'} text-white text-xs font-black">${rule.id}</span>
+            <span class="text-[11px] font-semibold text-gray-500">${rule.origin}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">${rule.text}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 2. CASOS DE USO DESARROLLADOS (CU 01 - CU 06)
+    // ---------------------------------------------------------
+    const useCasesData = {
+      cu1: {
+        code: 'CU 01',
+        title: 'Registrar nuevo socio colaborador',
+        actor: 'Secretaria (Personal Administrativo)',
+        involved: 'Socio (Colaborador Nuevo)',
+        frequency: 'Eventual / Diario (varias veces al día)',
+        preconditions: [
+          'Que el personal administrativo haya iniciado sesión en el Sistema.',
+          'Los medios de pago ya estén configurados en el sistema.',
+          'Frecuencia de pago configurada.'
+        ],
+        postconditions: [
+          'El socio nuevo queda registrado en el padrón de colaboradores actuales de la fundación.',
+          'Se asocia el monto, la frecuencia de pago y el medio de pago seleccionado en la ficha del socio.'
+        ],
+        mainFlow: [
+          'La secretaria accede al menú de gestión de socios y selecciona "registrar socio".',
+          'El sistema solicita tipo y número de documento del solicitante.',
+          'La secretaria ingresa el número de documento y el sistema confirma la búsqueda.',
+          'El sistema verifica que la persona no se encuentre previamente registrada y despliega el alta del formulario.',
+          'La secretaria completa el formulario con los datos personales (nombre y apellido, documento, domicilio, correo electrónico, año de nacimiento, número de teléfono), monto a colaborar, frecuencia del aporte (anual o mensual), método de pago (débito automático, tarjeta de crédito o débito, transferencia, efectivo), ocupación y disposición para donar sangre.',
+          'La secretaria envía los datos para su registro.',
+          'El sistema valida los datos ingresados.',
+          'El sistema almacena la ficha del socio en la base de datos y emite una confirmación en pantalla.'
+        ],
+        extensions: [
+          '4.a - El sistema informa que el documento ingresado ya pertenece a otro socio.',
+          '5.a - El sistema invalida el número de tarjeta de crédito.',
+          '7.a - El sistema resalta los campos incompletos en el formulario.',
+          '7.b - El sistema no valida los datos ingresados.'
+        ],
+        specialReqs: [
+          'Garantizar el cumplimiento de las normativas de protección de datos personales de los socios.',
+          'La espera del mensaje de "socio registrado" en la interfaz debe ser de máximo 10 segundos.',
+          'Los campos de contacto deben validar la sintaxis estándar del correo electrónico.',
+          'La interfaz debe permitir completar la carga en menos de 2 minutos durante la atención presencial o telefónica.'
+        ],
+        techList: [
+          'Una PC con equipamientos estándar.',
+          'Base de datos relacional (PostgreSQL).',
+          'Aplicación web accesible desde el navegador.'
+        ]
+      },
+      cu2: {
+        code: 'CU 02',
+        title: 'Gestionar medio de pago del socio',
+        actor: 'Secretaria',
+        involved: 'Colaborador / Socio',
+        frequency: 'Eventual',
+        preconditions: [
+          'Que la secretaria haya iniciado sesión en el sistema.',
+          'El socio se encuentra previamente registrado en el padrón de la fundación.'
+        ],
+        postconditions: [
+          'Se actualizan o cambian las preferencias y datos del medio de pago asignado al socio (ej: de tarjeta de débito a transferencia).',
+          'Queda registrado el cambio efectuado en el historial.'
+        ],
+        mainFlow: [
+          'La secretaria busca al socio por su número de DNI o número de socio.',
+          'El sistema despliega el perfil del socio mostrando sus datos, método de pago y frecuencia de aporte actual.',
+          'La secretaria selecciona la opción "modificar medio pago".',
+          'El sistema presenta las opciones de cobro disponibles (débito automático en cuenta bancaria, tarjeta de crédito o débito, efectivo o transferencia).',
+          'La secretaria ingresa los nuevos datos del medio de pago (CBU/ALIAS o datos de la tarjeta) y el nuevo monto/frecuencia si corresponde.',
+          'La secretaria confirma la actualización.',
+          'El sistema valida el formato de los datos bancarios ingresados.',
+          'El sistema guarda la nueva configuración de cobro, genera un registro de cambio en el historial del socio y emite una confirmación.'
+        ],
+        extensions: [
+          '1.a - Socio no encontrado o inválido.',
+          '7.a - CBU/ALIAS o datos de la tarjeta inválidos.',
+          '8.a - No se registra el cambio de medio de pago.'
+        ],
+        specialReqs: [
+          'Cumplir estrictamente con las normativas de seguridad de datos de tarjeta y datos bancarios.',
+          'Los números de las tarjetas completos no deben figurar en la interfaz tras guardarse.'
+        ],
+        techList: [
+          'Interfaz web de administración.',
+          'Base de datos relacional del sistema.'
+        ]
+      },
+      cu3: {
+        code: 'CU 03',
+        title: 'Consultar y modificar padrón de socios',
+        actor: 'Secretaria (Personal Administrativo)',
+        involved: 'Secretaria, Socio',
+        frequency: 'Eventual',
+        preconditions: [
+          'El usuario cuenta con permisos de edición sobre la base de datos de socios.'
+        ],
+        postconditions: [
+          'Los datos personales de los socios son actualizados en la base de datos.',
+          'Si se realiza la baja o suspensión, se actualiza el estado del socio en el padrón.'
+        ],
+        mainFlow: [
+          'La secretaria ingresa al "padrón de socios" e introduce los criterios de búsqueda (nombre, DNI, estado o rangos de fechas).',
+          'El sistema consulta la base de datos y despliega el listado de socios que coincide con los criterios de búsqueda.',
+          'La secretaria selecciona un socio de la lista para ver su ficha completa.',
+          'El sistema muestra los datos personales, de contacto y el historial de colaboración.',
+          'La secretaria edita los campos requeridos (ej: cambio de domicilio, teléfono o correo electrónico) y presiona guardar cambios.',
+          'El sistema valida los datos modificados.',
+          'El sistema actualiza el registro en el padrón y muestra un mensaje de éxito.'
+        ],
+        extensions: [
+          '2.a - El sistema notifica que no hay registros para los criterios ingresados.',
+          '5.a - Si el socio realiza la baja/suspensión, el sistema actualiza el estado a inactivo e impide nuevos cobros automáticos y retorna al paso 7.'
+        ],
+        specialReqs: [
+          'Permitir las búsquedas por criterios de apellidos o nombres.',
+          'Permitir registrar qué usuario modificó cada ficha y en qué fecha.'
+        ],
+        techList: [
+          'Servidor web.',
+          'Base de datos relacional.'
+        ]
+      },
+      cu4: {
+        code: 'CU 04',
+        title: 'Registrar solicitud de ayuda',
+        actor: 'Secretaria',
+        involved: 'Secretaria, Comisión Directiva y Solicitante (Paciente/Familiar)',
+        frequency: 'Diaria',
+        preconditions: [
+          'La secretaria inicia sesión en el sistema.',
+          'Los tipos de asistencia (orientación, traslado, alojamiento, alimentos, ayuda económica, etc.) se encuentran parametrizados en el sistema.'
+        ],
+        postconditions: [
+          'La solicitud queda guardada y asociada al paciente o familiar con estado "Pendiente de evaluación".',
+          'Se emite un código o número de seguimiento interno para el expediente.'
+        ],
+        mainFlow: [
+          'La secretaria accede a la sección de asistencia y selecciona "Nueva solicitud de ayuda".',
+          'El sistema solicita el documento de identidad del solicitante (paciente o familiar).',
+          'La secretaria ingresa el documento y el sistema verifica si ya existe en la base de datos.',
+          'El sistema presenta la ficha de datos personales y de contacto para confirmar o completar.',
+          'La secretaria selecciona la categoría de la necesidad (traslado, orientación, apoyo con alimentos, medicamentos/insumos, derivación a otras instituciones, etc.) y redacta la descripción detallada del pedido.',
+          'La secretaria registra el pedido de solicitud.',
+          'El sistema valida que los campos requeridos estén completos, asigna un número de solicitud único, fija el estado en "Pendiente de evaluación" y muestra su confirmación.'
+        ],
+        extensions: [
+          '3.a - El solicitante no se encuentra registrado en el sistema (se cargan sus datos).',
+          '7.a - El sistema marca en rojo los campos obligatorios incompletos.',
+          '7.b - El sistema marca que no se envió correctamente la solicitud.',
+          '7.c - El sistema informa que no se carga la solicitud por pedido anterior en espera.'
+        ],
+        specialReqs: [
+          'Permitir adjuntar archivos digitales (certificados médicos, notas o recetas) adjuntos al pedido.'
+        ],
+        techList: [
+          'Aplicación web adaptable a PC y tablets.'
+        ]
+      },
+      cu5: {
+        code: 'CU 05',
+        title: 'Evaluar solicitud de ayuda',
+        actor: 'Comisión Directiva',
+        involved: 'Paciente, Comisión Directiva y Secretaria',
+        frequency: 'Diaria',
+        preconditions: [
+          'Existe al menos una solicitud registrada en estado "Pendiente de Evaluación".',
+          'El usuario pertenece al grupo con permisos para dictaminar sobre las solicitudes.'
+        ],
+        postconditions: [
+          'La solicitud cambia su estado a "Aprobada/coordinada" o "Rechazada".',
+          'Queda registrada la definición del tipo de ayuda brindada o la justificación institucional en caso de no poder otorgarla.'
+        ],
+        mainFlow: [
+          'El usuario accede al panel de "Evaluación de solicitudes pendientes".',
+          'El sistema muestra la lista ordenada de solicitudes pendientes.',
+          'El usuario selecciona una solicitud para analizar.',
+          'El sistema despliega el detalle de la solicitud, la documentación adjunta y el historial de ayudas previas del paciente.',
+          'El usuario determina que la fundación cuenta con los recursos necesarios y selecciona "Aprobar solicitud".',
+          'El usuario especifica el tipo de ayuda que se brindará, los pasos de coordinación o las derivaciones correspondientes.',
+          'El usuario confirma el dictamen.',
+          'El sistema actualiza el estado del registro a "Aprobada/Coordinada", guarda las observaciones y notifica que la respuesta quedó lista para ser comunicada al solicitante.'
+        ],
+        extensions: [
+          '2.a - El sistema no muestra la solicitud buscada.',
+          '5.a - La fundación no cuenta con los recursos o posibilidades para responder al pedido (se rechaza o deriva).',
+          '8.a - El sistema no cambia el estado y no guarda la respuesta.'
+        ],
+        specialReqs: [
+          'El sistema debe registrar el identificador del usuario que evaluó y la fecha/hora exacta de la resolución.'
+        ],
+        techList: [
+          'Sistema de gestión web institucional.'
+        ]
+      },
+      cu6: {
+        code: 'CU 06',
+        title: 'Registrar respuesta y notificar al solicitante',
+        actor: 'Secretaria',
+        involved: 'Solicitante y Secretaria',
+        frequency: 'Diaria',
+        preconditions: [
+          'La solicitud de ayuda ha sido evaluada y dictaminada por la comisión directiva (estado "Aprobada/coordinada" o "Rechazada").'
+        ],
+        postconditions: [
+          'La solicitud queda actualizada con la respuesta formal enviada y el registro del canal y fecha de notificación.',
+          'El proceso de solicitud concluye formalmente.'
+        ],
+        mainFlow: [
+          'La secretaria accede a la sección de solicitudes evaluadas pendientes de notificación.',
+          'El sistema muestra el listado de solicitudes con su respectivo dictamen y observaciones de la comisión directiva.',
+          'La secretaria selecciona una solicitud para proceder con la notificación.',
+          'El sistema despliega los datos de contacto del solicitante y el detalle de la resolución tomada.',
+          'La secretaria registra el medio o canal mediante el cual se contactará al solicitante (WhatsApp, llamada telefónica, presencial o correo electrónico) y detalla la coordinación de la ayuda o la derivación institucional correspondiente.',
+          'La secretaria confirma el envío de la notificación y registra la respuesta formal.',
+          'El sistema actualiza el estado de la solicitud a "Notificada / Concluida", registra la fecha, hora y usuario responsable, y emite una confirmación en pantalla.'
+        ],
+        extensions: [
+          '5.a - El canal de contacto seleccionado no responde o es incorrecto; la secretaria registra la incidencia y selecciona un canal alternativo.',
+          '7.a - El sistema no logra actualizar el estado y emite un error de red o base de datos.'
+        ],
+        specialReqs: [
+          'Dejar constancia del historial de comunicaciones realizadas con el solicitante.',
+          'Garantizar la privacidad de la información sensible del paciente durante la notificación.'
+        ],
+        techList: [
+          'Aplicación web accesible desde navegador / PC y tablets.',
+          'Base de datos relacional.'
+        ]
+      }
+    };
+
+    function renderUseCase(ucKey) {
+      const uc = useCasesData[ucKey];
+      if (!uc) return;
+
+      // Actualizar texto del botón desplegable
+      document.getElementById('uc-selected-badge').textContent = uc.code;
+      document.getElementById('uc-selected-title').textContent = uc.title;
+
+      // Cerrar menú desplegable si estaba abierto
+      closeUcDropdown();
+
+      // Actualizar estilos de botones rápidos (pills)
+      document.querySelectorAll('.uc-pill').forEach(btn => {
+        if (btn.getAttribute('data-uc-pill') === ucKey) {
+          btn.classList.remove('bg-[#111111]', 'text-gray-300', 'border', 'border-gray-700');
+          btn.classList.add('bg-[#D32F2F]', 'text-white');
+        } else {
+          btn.classList.remove('bg-[#D32F2F]', 'text-white');
+          btn.classList.add('bg-[#111111]', 'text-gray-300', 'border', 'border-gray-700');
+        }
+      });
+
+      const panel = document.getElementById('uc-detail-panel');
+      panel.innerHTML = `
+        <div class="fade-in">
+          <!-- Cabecera de Ficha -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b-2 border-[#111111]">
+            <div>
+              <div class="flex items-center gap-2.5 mb-1">
+                <span class="px-3 py-1 rounded-lg bg-[#D32F2F] text-white text-xs font-black">${uc.code}</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Frecuencia: ${uc.frequency}</span>
+              </div>
+              <h4 class="text-2xl sm:text-3xl font-black text-[#111111]">${uc.title}</h4>
+            </div>
+            <div class="bg-[#F8F9FA] px-4 py-3 rounded-xl border border-gray-200 text-xs space-y-1">
+              <p><strong class="text-[#D32F2F]">Actor Principal:</strong> ${uc.actor}</p>
+              <p><strong class="text-[#111111]">Involucrados:</strong> ${uc.involved}</p>
+            </div>
+          </div>
+
+          <!-- Precondiciones y Postcondiciones -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div class="bg-[#F8F9FA] rounded-2xl p-5 border-l-4 border-[#111111]">
+              <h5 class="text-xs font-black uppercase tracking-wider text-[#111111] mb-2.5">
+                <i class="fa-solid fa-lock-open text-[#D32F2F] mr-1.5"></i>Precondiciones
+              </h5>
+              <ul class="space-y-1.5 text-sm text-gray-700">
+                ${uc.preconditions.map(p => `<li class="flex items-start gap-2"><span class="font-bold text-[#D32F2F]">•</span><span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-[#F8F9FA] rounded-2xl p-5 border-l-4 border-[#D32F2F]">
+              <h5 class="text-xs font-black uppercase tracking-wider text-[#D32F2F] mb-2.5">
+                <i class="fa-solid fa-flag-checkered mr-1.5"></i>Postcondiciones
+              </h5>
+              <ul class="space-y-1.5 text-sm text-gray-700">
+                ${uc.postconditions.map(p => `<li class="flex items-start gap-2"><span class="font-bold text-[#111111]">•</span><span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Escenario de Éxito (Flujo Principal) -->
+          <div class="mb-6">
+            <h5 class="text-sm font-black uppercase tracking-wider text-[#111111] mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#D32F2F] text-white text-xs flex items-center justify-center"><i class="fa-solid fa-route"></i></span>
+              Escenario de Éxito (Flujo Principal)
+            </h5>
+            <div class="bg-white border-2 border-gray-200 rounded-2xl divide-y divide-gray-100">
+              ${uc.mainFlow.map((step, idx) => `
+                <div class="flex items-start gap-3.5 p-3.5 hover:bg-gray-50 transition">
+                  <span class="w-6 h-6 rounded-full bg-[#111111] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <p class="text-sm text-gray-800 leading-relaxed">${step}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Extensiones y Requisitos Especiales + Tecnología -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-red-50/70 rounded-2xl p-5 border border-[#D32F2F]/30">
+              <h5 class="text-xs font-black uppercase tracking-wider text-[#D32F2F] mb-2.5">
+                <i class="fa-solid fa-code-branch mr-1.5"></i>Extensiones (Flujos Alternos)
+              </h5>
+              <ul class="space-y-2 text-xs sm:text-sm text-gray-800">
+                ${uc.extensions.map(ext => `<li class="bg-white px-3 py-2 rounded-lg border border-red-200 font-medium">${ext}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-[#111111] text-white rounded-2xl p-5 space-y-4">
+              <div>
+                <h5 class="text-xs font-black uppercase tracking-wider text-[#D32F2F] mb-2">
+                  <i class="fa-solid fa-shield-halved mr-1.5"></i>Requisitos Especiales
+                </h5>
+                <ul class="space-y-1.5 text-xs text-gray-300">
+                  ${uc.specialReqs.map(req => `<li>• ${req}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="pt-3 border-t border-gray-800">
+                <h5 class="text-xs font-black uppercase tracking-wider text-gray-400 mb-2">
+                  <i class="fa-solid fa-microchip text-[#D32F2F] mr-1.5"></i>Lista de Tecnología
+                </h5>
+                <div class="flex flex-wrap gap-2">
+                  ${uc.techList.map(tech => `<span class="px-2.5 py-1 rounded-md bg-[#1E1E1E] border border-gray-700 text-xs text-gray-200">${tech}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectUseCaseFromDiagram(ucKey) {
+      renderUseCase(ucKey);
+      document.getElementById('uc-explorer-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ---------------------------------------------------------
+    // 3. CONTROLES DE MENÚS DESPLEGABLES
+    // ---------------------------------------------------------
+    function toggleNavDropdown() {
+      const menu = document.getElementById('nav-dropdown-menu');
+      const chev = document.getElementById('nav-dropdown-chevron');
+      menu.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    function closeNavDropdown() {
+      const menu = document.getElementById('nav-dropdown-menu');
+      const chev = document.getElementById('nav-dropdown-chevron');
+      if (menu) menu.classList.add('hidden');
+      if (chev) chev.classList.remove('rotate-180');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      menu.classList.toggle('hidden');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      menu.classList.add('hidden');
+      icon.classList.add('fa-bars');
+      icon.classList.remove('fa-xmark');
+    }
+
+    function toggleUcDropdown() {
+      const list = document.getElementById('uc-dropdown-list');
+      const arrow = document.getElementById('uc-dropdown-arrow');
+      list.classList.toggle('hidden');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    function closeUcDropdown() {
+      const list = document.getElementById('uc-dropdown-list');
+      const arrow = document.getElementById('uc-dropdown-arrow');
+      if (list) list.classList.add('hidden');
+      if (arrow) arrow.classList.remove('rotate-180');
+    }
+
+    function toggleProtoUserMenu() {
+      document.getElementById('proto-user-dropdown').classList.toggle('hidden');
+    }
+
+    function closeProtoUserMenu() {
+      document.getElementById('proto-user-dropdown').classList.add('hidden');
+    }
+
+    // Cerrar dropdowns al hacer clic fuera
+    document.addEventListener('click', function (e) {
+      const navWrap = document.getElementById('nav-dropdown-wrapper');
+      if (navWrap && !navWrap.contains(e.target)) closeNavDropdown();
+
+      const ucWrap = document.getElementById('uc-dropdown-container');
+      if (ucWrap && !ucWrap.contains(e.target)) closeUcDropdown();
+
+      const protoWrap = document.getElementById('proto-user-menu-wrapper');
+      if (protoWrap && !protoWrap.contains(e.target)) closeProtoUserMenu();
+    });
+
+    // ---------------------------------------------------------
+    // 4. INTERACTIVIDAD DE PROTOTIPOS SIGEF
+    // ---------------------------------------------------------
+    function switchProtoTab(screen) {
+      document.querySelectorAll('.proto-screen').forEach(el => el.classList.add('hidden'));
+      document.getElementById('proto-screen-' + screen).classList.remove('hidden');
+
+      document.querySelectorAll('.proto-tab').forEach(btn => {
+        btn.classList.remove('bg-[#D32F2F]', 'text-white');
+        btn.classList.add('text-gray-300');
+      });
+      const activeTab = document.getElementById('proto-tab-' + screen);
+      if (activeTab) {
+        activeTab.classList.remove('text-gray-300');
+        activeTab.classList.add('bg-[#D32F2F]', 'text-white');
+      }
+    }
+
+    function handleProtoLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('login-user').value.trim() || 'Secretaría';
+      document.getElementById('proto-logged-user').textContent = userVal;
+      switchProtoTab('socios');
+      showSigefModal('success', 'SESIÓN INICIADA EN SIGEF', `Bienvenido/a <strong>${userVal}</strong>. Acceso habilitado al módulo de Gestión de Socios y Solicitudes de Ayuda.`);
+    }
+
+    function verifySocioDni() {
+      const dni = document.getElementById('socio-dni').value.trim();
+      if (!dni) {
+        showSigefModal('error', 'SIGEF - ALERTA DE VALIDACIÓN', 'Por favor ingrese un número de DNI para verificar en el padrón.');
+        return;
+      }
+      // Simula el caso exacto del prototipo 4-c del PDF (DNI 43.125.080 ya registrado)
+      if (dni === '43.125.080' || dni === '43.125.08' || dni === '43125080') {
+        showSigefModal(
+          'error',
+          'SIGEF: SOCIO YA REGISTRADO',
+          `El DNI <strong>${dni}</strong> ya pertenece a un socio registrado en el sistema institucional.`,
+          `<div class="bg-red-50 border border-[#D32F2F] rounded-xl p-3 text-center">
+            <p class="text-[11px] font-bold text-gray-500 uppercase">ESTADO ACTUAL</p>
+            <p class="text-sm font-black text-[#D32F2F] mt-0.5">ACTIVO</p>
+          </div>`
+        );
+      } else {
+        showSigefModal('success', 'SIGEF: DNI DISPONIBLE', `El documento <strong>${dni}</strong> no posee registros previos. Puede continuar con el alta del nuevo socio.`);
+      }
+    }
+
+    function toggleCbuField() {
+      const medio = document.getElementById('socio-medio-pago').value;
+      const row = document.getElementById('cbu-alias-row');
+      if (medio === 'Efectivo') {
+        row.classList.add('opacity-50');
+      } else {
+        row.classList.remove('opacity-50');
+      }
+    }
+
+    function validatePaymentMethod() {
+      const medio = document.getElementById('socio-medio-pago').value;
+      const cbu = document.getElementById('socio-cbu').value.trim();
+      if (medio !== 'Efectivo' && cbu.length < 6) {
+        showSigefModal(
+          'error',
+          'SIGEF: NO SE PUDO PROCESAR EL PAGO',
+          '<strong>ADVERTENCIA:</strong> Tarjeta o CBU/ALIAS no válido. Revisa los datos y vuelve a intentar.'
+        );
+      } else {
+        showSigefModal(
+          'success',
+          'SIGEF: ¡MEDIO DE PAGO VÁLIDO!',
+          'El medio de pago fue verificado correctamente, continuar para finalizar el registro.'
+        );
+      }
+    }
+
+    function handleProtoSaveSocio(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('socio-nombre').value.trim();
+      const email = document.getElementById('socio-email').value.trim();
+
+      if (!nombre || !email.includes('@')) {
+        showSigefModal(
+          'error',
+          'SIGEF - ALERTA DE VALIDACIÓN DE DATOS',
+          'ATENCIÓN: La ficha de asociación posee datos incompletos o correo inválido. Por favor corrija los datos para continuar.'
+        );
+        return;
+      }
+
+      const numSocio = 'FED-' + Math.floor(1000 + Math.random() * 9000);
+      showSigefModal(
+        'success',
+        'SIGEF - SOCIO REGISTRADO CORRECTAMENTE',
+        `El socio <strong>${nombre}</strong> ha sido registrado correctamente en el sistema institucional.`,
+        `<div class="bg-[#F8F9FA] border border-gray-300 rounded-xl p-3 flex justify-between items-center text-xs">
+          <span class="font-bold text-gray-500">N° socio: <strong class="text-[#111111]">${numSocio}</strong></span>
+          <span class="px-2.5 py-1 rounded bg-red-100 text-[#D32F2F] font-black">ESTADO: ACTIVO</span>
+        </div>`
+      );
+    }
+
+    function resetSocioForm() {
+      document.getElementById('socio-dni').value = '';
+      document.getElementById('socio-nombre').value = '';
+      document.getElementById('socio-domicilio').value = '';
+      document.getElementById('socio-telefono').value = '';
+      document.getElementById('socio-email').value = '';
+      document.getElementById('socio-ocupacion').value = '';
+    }
+
+    function handleProtoSaveSolicitud(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('sol-nombre').value.trim();
+      const relacion = document.getElementById('sol-relacion').value;
+      const desc = document.getElementById('sol-descripcion').value.trim();
+      const code = 'SOL-2026-' + Math.floor(100 + Math.random() * 899);
+
+      // Precargar en pantalla 4 de Evaluación para flujo continuo en exposición
+      document.getElementById('eval-num').value = code;
+      document.getElementById('eval-solicitante').textContent = `${nombre} (${relacion})`;
+      document.getElementById('eval-tipo').textContent = desc.substring(0, 65) + (desc.length > 65 ? '...' : '');
+      document.getElementById('eval-estado').textContent = 'PENDIENTE DE EVALUACIÓN';
+
+      showSigefModal(
+        'success',
+        'SIGEF - SOLICITUD REGISTRADA',
+        `La solicitud de <strong>${nombre}</strong> fue registrada bajo el expediente <strong>${code}</strong> con estado <strong>Pendiente de evaluación</strong>.`
+      );
+    }
+
+    let currentEvalDecision = 'Aprobar';
+    function setEvalDecision(decision) {
+      currentEvalDecision = decision;
+      document.querySelectorAll('.eval-dec-btn').forEach(btn => {
+        btn.classList.remove('bg-[#111111]', 'text-white', 'border-[#111111]');
+        btn.classList.add('bg-white', 'text-[#D32F2F]', 'border-[#D32F2F]');
+      });
+      const active = document.getElementById('dec-btn-' + decision);
+      if (active) {
+        active.classList.remove('bg-white', 'text-[#D32F2F]', 'border-[#D32F2F]');
+        active.classList.add('bg-[#111111]', 'text-white', 'border-[#111111]');
+      }
+    }
+
+    function loadSampleSolicitud() {
+      document.getElementById('eval-solicitante').textContent = 'Maria Tevez (Familiar)';
+      document.getElementById('eval-tipo').textContent = 'Orientacion y ayuda con medicacion';
+      document.getElementById('eval-estado').textContent = 'EN EVALUACION';
+      showSigefModal('info', 'SOLICITUD CARGADA', 'Datos del expediente recuperados correctamente para dictamen de la Comisión Directiva.');
+    }
+
+    function handleProtoSaveEvaluacion(e) {
+      e.preventDefault();
+      const num = document.getElementById('eval-num').value;
+      const recursos = document.getElementById('eval-recursos').value;
+      const estadoFinal = currentEvalDecision === 'Aprobar' ? 'APROBADA / COORDINADA' : (currentEvalDecision === 'Derivar' ? 'DERIVADA' : 'RECHAZADA');
+      document.getElementById('eval-estado').textContent = estadoFinal;
+
+      showSigefModal(
+        'success',
+        'DICTAMEN REGISTRADO EN SIGEF',
+        `Expediente <strong>${num}</strong> actualizado.<br>Recursos disponibles: <strong>${recursos}</strong> · Decisión: <strong>${currentEvalDecision}</strong>.<br>Estado actualizado a <strong>${estadoFinal}</strong>, listo para notificar al solicitante.`
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 5. MODAL GENÉRICO Y TABS DEL MODELO UML
+    // ---------------------------------------------------------
+    function showSigefModal(type, title, bodyHtml, extraHtml = '') {
+      const modal = document.getElementById('sigef-modal');
+      const icon = document.getElementById('sigef-modal-icon');
+      const titleEl = document.getElementById('sigef-modal-title');
+      const bodyEl = document.getElementById('sigef-modal-body');
+      const extraEl = document.getElementById('sigef-modal-extra');
+
+      titleEl.textContent = title;
+      bodyEl.innerHTML = bodyHtml;
+
+      if (type === 'error') {
+        icon.className = 'fa-solid fa-triangle-exclamation text-[#D32F2F] text-xl';
+      } else if (type === 'success') {
+        icon.className = 'fa-solid fa-circle-check text-[#D32F2F] text-xl';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-[#D32F2F] text-xl';
+      }
+
+      if (extraHtml) {
+        extraEl.innerHTML = extraHtml;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.classList.add('hidden');
+        extraEl.innerHTML = '';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeSigefModal() {
+      document.getElementById('sigef-modal').classList.add('hidden');
+    }
+
+    function copyToClipboard(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showSigefModal('success', 'DATO COPIADO AL PORTAPAPELES', `<strong>${label}:</strong> <span class="font-mono text-[#D90429] font-bold">${text}</span> copiado correctamente.`);
+      } catch (err) {
+        showSigefModal('info', label.toUpperCase(), `Dato institucional: <strong>${text}</strong>`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function switchModelTab(tabName) {
+      document.querySelectorAll('.mod-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('mod-panel-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.mod-tab').forEach(btn => {
+        btn.classList.remove('bg-[#D32F2F]', 'text-white', 'shadow');
+        btn.classList.add('bg-[#F8F9FA]', 'text-[#111111]', 'border', 'border-gray-300');
+      });
+      const active = document.getElementById('mod-tab-' + tabName);
+      if (active) {
+        active.classList.remove('bg-[#F8F9FA]', 'text-[#111111]', 'border', 'border-gray-300');
+        active.classList.add('bg-[#D32F2F]', 'text-white', 'shadow');
+      }
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      filterRules('all');
+      renderUseCase('cu1');
+    });
+  </script>
+</body>
+</html>
